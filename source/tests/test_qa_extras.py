@@ -109,7 +109,7 @@ def test_charge_breakdown_and_specific_line():
 
 def test_compare_previous_and_cost_per_unit():
     _, t = ask("compare_previous_month", G("KESC_0008"))
-    assert "151" in t and "115" in t and "36 more" in t
+    assert "151" in t and "115" in t and "36 units more" in t
     _, t2 = ask("cost_per_unit", G("KESC_0008"))
     assert "PKR 22.72" in t2 and "computed" in t2.lower()
 

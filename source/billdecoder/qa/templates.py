@@ -7,7 +7,7 @@ from ..pii import scrub
 from ..schema import ExtendedBill
 from . import fmt
 from .handlers import AnswerData, Intent
-from .fmt import join_list, month_label as ML, money, num_units, pct
+from .fmt import date_label as DL, join_list, month_label as ML, money, num_units, pct
 
 Renderer = Callable[[AnswerData, ExtendedBill], str]
 RENDERERS: dict[Intent, Renderer] = {}
@@ -254,3 +254,233 @@ def _q12(d: AnswerData, bill: ExtendedBill) -> str:
                     "work out a cost-per-unit reading.")
     return _est(f"roughly {money(r, computed=True)}, found by multiplying {rate} by last month's {u} ({m}); "
                 "the history doesn't show last month's bill amount.")
+
+
+# ----------------------------------------------------------------------------- free-form extras
+
+_WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+
+
+def _word(n: int, cap: bool = True) -> str:
+    w = _WORDS[n] if n < len(_WORDS) else str(n)
+    return w if cap else w.lower()
+
+
+@renderer(Intent.amount_to_pay)
+def _amount(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    due = f" by {DL(n['due'])}" if n["due"] else ""
+    if n["within"]:
+        out = f"You pay {n['within']} if you pay{due}"
+        out += f" (the current bill is {n['current']})." if n["current"] else "."
+    else:
+        out = f"The current bill is {n['current']}; the bill doesn't show a separate amount payable by the due date."
+    if n["after"]:
+        out += f" After the due date it is {n['after']}."
+    return out
+
+
+@renderer(Intent.due_date)
+def _due(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    out = f"Your bill is due on {DL(n['due'])}."
+    if n["within"] and n["after"]:
+        out += f" Pay {n['within']} by then, or {n['after']} after it."
+    return out
+
+
+@renderer(Intent.units_used)
+def _units(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    out = f"You used {fmt.units(n['units'])}" + (f" in {ML(n['month'])}" if n["month"] else " this month")
+    if n["prev"] is not None and n["cur"] is not None:
+        out += f", with the meter reading going from {n['prev']:,} to {n['cur']:,}"
+    return out + "."
+
+
+@renderer(Intent.meter_reading_check)
+def _meter(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    read = f"The meter reading went from {n['prev']:,} to {n['cur']:,}, a difference of {num_units(n['diff'])}"
+    if n["mult"]:
+        read += f", or {num_units(n['scaled'])} with the printed multiplier of {n['mult']:g}"
+    if n["match"]:
+        return f"{read}, which matches the {fmt.units(n['units'])} printed on the bill."
+    return (f"{read}, which doesn't match the {fmt.units(n['units'])} printed on the bill. "
+            "The bill doesn't show why they differ.")
+
+
+@renderer(Intent.tax_total_and_share)
+def _tax(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    if n["share"] is not None:
+        out = (f"Taxes and duties total {n['total']} out of your current bill of {n['current']}, "
+               f"or about {pct(n['share'])}.")
+    else:
+        out = f"Taxes and duties total {n['total']}; the bill doesn't show a current bill amount to compare with."
+    if n["printed"]:
+        out += " The bill shows a split of " + join_list(
+            [f"{fmt.printed_pct(x['percent'])} {x['label']}".strip() for x in n["printed"]]) + "."
+    if n["lines"]:
+        out += " The tax lines are " + join_list([f"{x['label']} ({x['text']})" for x in n["lines"]]) + "."
+    return out
+
+
+def _capped(items: list[str], cap: int = 8) -> str:
+    if len(items) > cap:
+        items = items[:cap] + [f"{len(items) - cap} more lines"]
+    return ", ".join(items)
+
+
+@renderer(Intent.charge_breakdown)
+def _breakdown(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    out = "The charges are " + _capped([f"{x['label']} {x['text']}" for x in n["lines"]]) + "."
+    parts = []
+    if n["total_charges"]:
+        parts.append(f"charges total {n['total_charges']}")
+    if n["total_taxes"]:
+        parts.append(f"taxes total {n['total_taxes']}")
+    if n["current"]:
+        parts.append(f"the current bill is {n['current']}")
+    return out + (" As printed, " + join_list(parts) + "." if parts else "")
+
+
+@renderer(Intent.specific_line)
+def _line(d: AnswerData, bill: ExtendedBill) -> str:
+    return "The bill shows " + join_list([f"{x['label']} at {x['text']}" for x in d.numbers["lines"]]) + "."
+
+
+@renderer(Intent.history_count_threshold)
+def _count(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    k, total = len(n["hits"]), n["n_prior"]
+    word = "below" if n["below"] else "exceeded"
+    thr = f"{fmt.num_units(n['threshold'])} units"
+    tail = word if n["below"] else "exceeded"
+    if k == 0:
+        out = f"None of the {total} previous months {tail} {thr}."
+    else:
+        listed = join_list([f"{ML(h['month'])} ({fmt.num_units(h['units'])})" for h in n["hits"]])
+        out = f"{_word(k)} of the {total} previous months {tail} {thr}: {listed}."
+    cur = n["current"]
+    if cur is None:
+        return out
+    verb = "used" if True else ""
+    if n["current_hit"]:
+        return out + (f" The current month used {fmt.units(cur)}, so including it the count is {_word(k + 1, False)}.")
+    return out + (f" The current month used {fmt.units(cur)}, so the count is {_word(k, False)} whether or not "
+                  "the current month is included.")
+
+
+@renderer(Intent.compare_previous_month)
+def _prev(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    diff = n["diff"]
+    where = f"{fmt.units(n['now'])} this month against {fmt.units(n['then'])} in {ML(n['month'])}"
+    if diff == 0:
+        out = f"Your usage is unchanged: {where}."
+    else:
+        pc = f" ({pct(abs(n['pct']))})" if n["pct"] is not None else ""
+        out = f"You used {fmt.units(abs(diff))} {'more' if diff > 0 else 'fewer'}{pc}: {where}."
+    if n["bill_then"] and n["bill_now"]:
+        out += f" The bill was {n['bill_now']} against {n['bill_then']}."
+    return out
+
+
+@renderer(Intent.cost_per_unit)
+def _cpu(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    out = (f"Your bill works out to about {money(n['cpu'], computed=True)} per unit ({n['bill']} for "
+           f"{fmt.units(n['units'])}), computed as the current bill divided by units, so it includes fixed charges "
+           "and taxes.")
+    if n["energy_cpu"] is not None:
+        out += f" The energy lines alone come to about {money(n['energy_cpu'], computed=True)} per unit (computed)."
+    return out
+
+
+@renderer(Intent.estimate_cost_for_units)
+def _cost_units(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    return _est(f"roughly {money(n['cost'], computed=True)} for {fmt.units(n['units'])}, using this month's average of "
+                f"{money(n['cpu'], computed=True)} per unit (current bill divided by units). Tariffs and fixed "
+                "charges can change the real bill.")
+
+
+@renderer(Intent.estimate_savings)
+def _savings(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    return _est(f"using {fmt.units(n['units'])} less would save roughly {money(n['saving'], computed=True)}, at this "
+                f"month's average of {money(n['cpu'], computed=True)} per unit (current bill divided by units).")
+
+
+@renderer(Intent.arrears_explained)
+def _arrears(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    if n["credit"]:
+        out = f"The bill shows arrears of {n['arrears']}, which is a credit of {n['abs_text']} carried over from before."
+    else:
+        out = f"The bill shows arrears of {n['arrears']}, an amount carried over from before this month."
+    if n["current"] and n["sum"]:
+        out += f" The current bill is {n['current']}, so the current bill plus arrears is {n['sum']} (computed)"
+        out += f", against {n['within']} printed as payable within the due date." if n["within"] else "."
+    return out
+
+
+@renderer(Intent.tariff_and_load_explained)
+def _tariff(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    parts = []
+    if n["tariff"]:
+        parts.append(f"your tariff is {n['tariff']}")
+    if n["load"]:
+        parts.append(f"your sanctioned load is {n['load']} kW")
+    sent = join_list(parts)
+    return (sent[0].upper() + sent[1:] + ", as printed on the bill. The bill doesn't explain what "
+            "the tariff code or the load means, so I can't say more from the bill alone.")
+
+
+@renderer(Intent.bill_summary)
+def _summary(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    head = f"Your {ML(n['month'])} bill" if n["month"] else "Your bill"
+    bits = [x for x in (f"is {n['bill']}" if n["bill"] else None,
+                        f"for {fmt.units(n['units'])}" if n["units"] is not None else None) if x]
+    out = f"{head} {' '.join(bits)}."
+    if n["due"]:
+        out += f" It is due on {DL(n['due'])}" + (f", and {n['within']} is payable by then." if n["within"] else ".")
+    if n["tax_share"] is not None:
+        out += f" Taxes are {n['tax_total']}, about {pct(n['tax_share'])} of the bill."
+    return out
+
+
+@renderer(Intent.why_bill_high)
+def _why(d: AnswerData, bill: ExtendedBill) -> str:
+    n = d.numbers
+    out = f"This month's bill is {n['bill'] or 'not shown'}"
+    out += f" for {fmt.units(n['units'])}." if n["units"] is not None else "."
+    cmp: list[str] = []
+    if n["units"] is not None and n["prev_units"] is not None:
+        diff = n["units"] - n["prev_units"]
+        cmp.append(f"{num_units(abs(diff))} {'more' if diff > 0 else 'fewer' if diff < 0 else 'the same'}"
+                   f" than {ML(n['prev_month'])}'s {fmt.units(n['prev_units'])}".replace("the same than", "the same as"))
+    if n["units"] is not None and n["avg"] is not None:
+        diff = n["units"] - n["avg"]
+        cmp.append(f"{_a1(abs(diff))} units {'above' if diff > 0 else 'below'} your {_a1(n['avg'])}-unit monthly average")
+    if cmp:
+        out += " Your usage is " + join_list(cmp) + "."
+    if n["prev_bill"] and n["bill"]:
+        out += f" Last month's bill was {n['prev_bill']}."
+    extras = []
+    if n["arrears"]:
+        extras.append(f"it includes arrears of {n['arrears']} on the bill")
+    if n["tax_share"] is not None:
+        extras.append(f"taxes are about {pct(n['tax_share'])} of it")
+    if extras and len(out.split(". ")) < 4:
+        out += " " + join_list(extras)[0].upper() + join_list(extras)[1:] + "."
+    return out
+
+
+@renderer(Intent.other)
+def _other(d: AnswerData, bill: ExtendedBill) -> str:
+    return "Your bill doesn't show that information, so I can't answer it from the bill alone."

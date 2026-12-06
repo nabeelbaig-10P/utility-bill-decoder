@@ -418,3 +418,255 @@ def same_units(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
                                and round(by_amount, 2) == round(by_rate, 2)},
                       interpretation="Last month means the month before the current bill in the history.",
                       steps=f.cost_per_unit.steps + ([f"{cpu:.4f} x {prev.units:g} = {by_rate:.2f}"] if by_rate else []))
+
+
+# =================================================================== free-form extras
+
+def _p(bill: ExtendedBill, name: str) -> str | None:
+    return fmt.pmoney(getattr(bill, name))
+
+
+def _lc(label: str) -> str:
+    """Lower-case Title Case labels for use inside a sentence; keep acronyms such as MUCT."""
+    words = label.replace("(", " ").replace(")", " ").split()
+    return label if any(w.isupper() and len(w) > 1 for w in words) else label.lower()
+
+
+def _label(item: Any) -> str:
+    names = {"gst": "sales tax", "electricity_duty": "electricity duty", "income_tax": "income tax",
+             "municipal_tax": "municipal tax", "other_tax": "other tax", "fpa": "fuel price adjustment (FPA)",
+             "quarterly_adjustment": "quarterly adjustment", "meter_rent": "meter rent"}
+    return _lc(item.label_as_printed) if item.label_as_printed else names.get(item.type, item.type.replace("_", " "))
+
+
+@handler(Intent.amount_to_pay)
+def amount_to_pay(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    within, after = _p(bill, "payable_within_due_date"), _p(bill, "payable_after_due_date")
+    cur = _p(bill, "current_bill")
+    if within is None and cur is None:
+        return unavailable("an amount payable", "say how much to pay",
+                           fields=["payable_within_due_date", "current_bill"])
+    return AnswerData(answer_kind="exact", fields_used=["payable_within_due_date", "payable_after_due_date",
+                                                        "current_bill", "due_date"],
+                      numbers={"within": within, "after": after, "current": cur,
+                               "due": text(bill.due_date)})
+
+
+@handler(Intent.due_date)
+def due_date(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    due = text(bill.due_date)
+    if not due:
+        return unavailable("a due date", "say when the bill is due", fields=["due_date"])
+    return AnswerData(answer_kind="exact", fields_used=["due_date", "payable_after_due_date"],
+                      numbers={"due": due, "within": _p(bill, "payable_within_due_date"),
+                               "after": _p(bill, "payable_after_due_date")})
+
+
+@handler(Intent.units_used)
+def units_used(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    if f.current_units is None:
+        return unavailable("the units used this month", "say how many units you used",
+                           fields=["units_consumed"])
+    return AnswerData(answer_kind="exact", fields_used=["units_consumed", "previous_reading", "current_reading"],
+                      numbers={"units": f.current_units, "prev": num(bill.previous_reading),
+                               "cur": num(bill.current_reading), "month": f.current_month})
+
+
+@handler(Intent.meter_reading_check)
+def meter_reading_check(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    prev, cur = num(bill.previous_reading), num(bill.current_reading)
+    if prev is None or cur is None or f.current_units is None:
+        return unavailable("both meter readings and the units consumed", "check the readings against the units",
+                           fields=["previous_reading", "current_reading", "units_consumed"])
+    diff = cur - prev
+    mult = num(bill.meter_multiplier) if bill.meter_multiplier else None
+    scaled = diff * mult if mult not in (None, 0, 1) else diff
+    return AnswerData(answer_kind="exact", fields_used=["previous_reading", "current_reading", "units_consumed"],
+                      numbers={"prev": prev, "cur": cur, "diff": diff, "units": f.current_units,
+                               "mult": mult if mult not in (None, 1) else None, "scaled": scaled,
+                               "match": round(scaled, 2) == round(f.current_units, 2)},
+                      steps=[f"{cur:g} - {prev:g} = {diff:g}"])
+
+
+@handler(Intent.tax_total_and_share)
+def tax_total_and_share(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    if f.tax_total.value is None:
+        return unavailable("any tax lines or a total for taxes", "work out how much of the bill is taxes",
+                           fields=["taxes", "total_taxes"])
+    if bill.total_taxes.value is not None and not isinstance(bill.total_taxes.value, str):
+        total_text = fmt.pmoney(bill.total_taxes)
+    else:
+        total_text = fmt.money(f.tax_total.value, computed=True)
+    lines = sorted((t for t in bill.taxes if num(t.amount) is not None), key=lambda t: -num(t.amount))  # type: ignore[arg-type,operator]
+    pcts = [(x.label or "", x.percent) for x in bill.printed_percentages if x.percent is not None]
+    return AnswerData(answer_kind="exact" if f.current_bill is not None else "partial",
+                      fields_used=["taxes", "total_taxes", "current_bill", "printed_percentages"],
+                      numbers={"total": total_text, "share": f.tax_share_pct.value, "current": _p(bill, "current_bill"),
+                               "printed": [{"label": a, "percent": b} for a, b in pcts],
+                               "lines": [{"label": _label(t), "text": fmt.pmoney(t.amount)} for t in lines]},
+                      steps=f.tax_total.steps + f.tax_share_pct.steps)
+
+
+@handler(Intent.charge_breakdown)
+def charge_breakdown(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    lines = [c for c in bill.charges if num(c.amount) is not None]
+    if not lines:
+        return unavailable("itemised charges", "break the bill down", fields=["charges"])
+    return AnswerData(answer_kind="exact", fields_used=["charges", "total_charges", "taxes", "total_taxes"],
+                      numbers={"lines": [{"label": _label(c), "text": fmt.pmoney(c.amount)} for c in lines],
+                               "total_charges": _p(bill, "total_charges"), "total_taxes": _p(bill, "total_taxes"),
+                               "current": _p(bill, "current_bill")})
+
+
+@handler(Intent.specific_line)
+def specific_line(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    q = str(p.get("label") or p.get("type") or "").strip().lower()
+    found = [x for x in bill.charges + bill.taxes if num(x.amount) is not None and q and
+             (q in (x.label_as_printed or "").lower() or q == x.type or q in _label(x).lower())]
+    if not found:
+        return unavailable(f"a line matching '{q or 'that'}'", "tell you that amount",
+                           fields=["charges", "taxes"])
+    return AnswerData(answer_kind="exact", fields_used=["charges", "taxes"],
+                      numbers={"lines": [{"label": _label(x), "text": fmt.pmoney(x.amount)} for x in found]})
+
+
+@handler(Intent.history_count_threshold)
+def history_count_threshold(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    t = p.get("threshold")
+    if not isinstance(t, (int, float)):
+        return unavailable("a threshold in your question", "count months", fields=["history.units"])
+    below = str(p.get("direction", "above")).lower() in ("below", "under", "less")
+    test = (lambda u: u < t) if below else (lambda u: u > t)
+    prior = [r for r in f.prior_rows if r.units is not None]
+    if not prior:
+        return unavailable("a usage history", "count months", fields=["history.units"])
+    hits = [r for r in prior if test(r.units)]  # type: ignore[arg-type]
+    cur = f.current_units
+    cur_hit = cur is not None and test(cur)
+    return AnswerData(answer_kind="exact", fields_used=["history.units", "units_consumed"],
+                      numbers={"threshold": t, "below": below, "n_prior": len(prior),
+                               "hits": [{"month": r.month, "units": r.units} for r in hits],
+                               "current": cur, "current_hit": cur_hit},
+                      steps=[f"{len(hits)} of {len(prior)} previous months {'below' if below else 'above'} {t:g}"])
+
+
+@handler(Intent.compare_previous_month)
+def compare_previous_month(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    prev = f.prior_rows[-1] if f.prior_rows else None
+    if prev is None or prev.units is None or f.current_units is None:
+        return unavailable("last month's units in its history", "compare with last month",
+                           fields=["history.units", "units_consumed"])
+    diff = f.current_units - prev.units
+    return AnswerData(answer_kind="exact", fields_used=["history.units", "history.bill_amount", "units_consumed"],
+                      numbers={"now": f.current_units, "then": prev.units, "month": prev.month, "diff": diff,
+                               "pct": diff / prev.units * 100 if prev.units > 0 else None,
+                               "bill_now": _p(bill, "current_bill"),
+                               "bill_then": fmt.money(prev.bill) if prev.bill is not None else None})
+
+
+@handler(Intent.cost_per_unit)
+def cost_per_unit(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    if f.cost_per_unit.value is None:
+        return unavailable("both the current bill and the units used", "work out a cost per unit",
+                           fields=["current_bill", "units_consumed"])
+    energy = [c for c in bill.charges if c.type == "energy" and num(c.amount) is not None]
+    e_cpu = None
+    if energy and f.current_units:
+        e_cpu = sum(num(c.amount) for c in energy) / f.current_units  # type: ignore[misc]
+    return AnswerData(answer_kind="exact", fields_used=["current_bill", "units_consumed", "charges.energy"],
+                      numbers={"cpu": f.cost_per_unit.value, "bill": _p(bill, "current_bill"),
+                               "units": f.current_units, "energy_cpu": e_cpu},
+                      steps=f.cost_per_unit.steps)
+
+
+def _cpu_estimate(bill: ExtendedBill, f: Facts, p: dict[str, Any], key: str, cannot: str, ask: str) -> AnswerData | tuple:
+    n = p.get(key)
+    if not isinstance(n, (int, float)):
+        return unavailable(ask, cannot, fields=[])
+    if f.cost_per_unit.value is None:
+        return unavailable("both the current bill and the units used", cannot, fields=["current_bill", "units_consumed"])
+    return (n, f.cost_per_unit.value)
+
+
+@handler(Intent.estimate_cost_for_units)
+def estimate_cost_for_units(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    r = _cpu_estimate(bill, f, p, "units", "estimate a cost", "how many units you have in mind")
+    if isinstance(r, AnswerData):
+        return r
+    n, cpu = r
+    return AnswerData(answer_kind="estimate", fields_used=["current_bill", "units_consumed"],
+                      numbers={"units": n, "cpu": cpu, "cost": n * cpu},
+                      interpretation="This month's average cost per unit applied to the units asked about.",
+                      steps=f.cost_per_unit.steps + [f"{n:g} x {cpu:.4f} = {n * cpu:.2f}"])
+
+
+@handler(Intent.estimate_savings)
+def estimate_savings(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    q = dict(p)
+    if "units_reduction" not in q and isinstance(q.get("percent"), (int, float)) and f.current_units:
+        q["units_reduction"] = f.current_units * q["percent"] / 100
+    r = _cpu_estimate(bill, f, q, "units_reduction", "estimate savings", "how many units you want to save")
+    if isinstance(r, AnswerData):
+        return r
+    n, cpu = r
+    return AnswerData(answer_kind="estimate", fields_used=["current_bill", "units_consumed"],
+                      numbers={"units": n, "cpu": cpu, "saving": n * cpu},
+                      interpretation="This month's average cost per unit applied to the units saved.",
+                      steps=f.cost_per_unit.steps + [f"{n:g} x {cpu:.4f} = {n * cpu:.2f}"])
+
+
+@handler(Intent.arrears_explained)
+def arrears_explained(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    a = num(bill.arrears)
+    if a is None:
+        return unavailable("an arrears amount", "explain arrears", fields=["arrears"])
+    cur = f.current_bill
+    return AnswerData(answer_kind="exact", fields_used=["arrears", "current_bill", "payable_within_due_date"],
+                      numbers={"arrears": _p(bill, "arrears"), "credit": a < 0,
+                               "abs_text": fmt.money(abs(a), bill.arrears.raw.lstrip("-") if bill.arrears.raw else None),
+                               "current": _p(bill, "current_bill"), "within": _p(bill, "payable_within_due_date"),
+                               "sum": fmt.money(cur + a, computed=True) if cur is not None else None})
+
+
+@handler(Intent.tariff_and_load_explained)
+def tariff_and_load(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    tariff, load = text(bill.tariff), num(bill.sanctioned_load_kw)
+    if not tariff and load is None:
+        return unavailable("a tariff or a sanctioned load", "explain them", fields=["tariff", "sanctioned_load_kw"])
+    return AnswerData(answer_kind="partial", fields_used=["tariff", "sanctioned_load_kw"],
+                      numbers={"tariff": tariff, "load": fmt.num_units(load) if load is not None else None},
+                      missing=["an explanation of what the tariff code or load means"])
+
+
+@handler(Intent.bill_summary)
+def bill_summary(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    if f.current_bill is None and f.current_units is None:
+        return unavailable("the bill amount or the units used", "summarise the bill",
+                           fields=["current_bill", "units_consumed"])
+    return AnswerData(answer_kind="exact", fields_used=["bill_month", "current_bill", "units_consumed", "due_date",
+                                                        "taxes"],
+                      numbers={"month": f.current_month, "bill": _p(bill, "current_bill"), "units": f.current_units,
+                               "due": text(bill.due_date), "within": _p(bill, "payable_within_due_date"),
+                               "tax_share": f.tax_share_pct.value, "tax_total": fmt.money(f.tax_total.value, computed=True)
+                               if f.tax_total.value is not None else None})
+
+
+@handler(Intent.why_bill_high)
+def why_bill_high(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    if f.current_units is None and f.current_bill is None:
+        return unavailable("this month's bill or units", "say why the bill is high",
+                           fields=["current_bill", "units_consumed"])
+    prev = f.prior_rows[-1] if f.prior_rows else None
+    avg = f.avg_units_prior.value
+    return AnswerData(answer_kind="exact", fields_used=["units_consumed", "history.units", "taxes", "arrears"],
+                      numbers={"units": f.current_units, "prev_units": prev.units if prev else None,
+                               "prev_month": prev.month if prev else None, "avg": avg,
+                               "bill": _p(bill, "current_bill"),
+                               "prev_bill": fmt.money(prev.bill) if prev and prev.bill is not None else None,
+                               "tax_share": f.tax_share_pct.value,
+                               "arrears": _p(bill, "arrears") if (num(bill.arrears) or 0) > 0 else None})
+
+
+@handler(Intent.other)
+def other(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
+    return unavailable("that information", "answer it from the bill alone")
