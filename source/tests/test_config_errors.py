@@ -7,7 +7,7 @@ from billdecoder.config import ConfigError, ModelSpec, Settings, load_settings, 
 
 
 def test_parse_model_spec_ok():
-    assert parse_model_spec("google:gemini-3.8-flash") == ModelSpec("google", "gemini-3.1-pro-preview")
+    assert parse_model_spec("google:gemini-3.8-flash") == ModelSpec("google", "gemini-3.8-flash")
     assert parse_model_spec(" anthropic:claude-opus-5-5 ") == ModelSpec("anthropic", "claude-opus-5-5")
 
 
@@ -22,7 +22,7 @@ def test_defaults(monkeypatch):
     for k in ["EXTRACTOR_A", "EXTRACTOR_B", "USE_CACHE", "SELF_CONSISTENCY_RUNS", "LLM_BACKEND"]:
         monkeypatch.delenv(k, raising=False)
     s = load_settings(env_file=None)
-    assert s.extractor_a == ModelSpec("google", "gemini-3.1-pro-preview")
+    assert s.extractor_a == ModelSpec("google", "gemini-3.8-flash")
     assert s.extractor_b == ModelSpec("anthropic", "claude-opus-5-5")
     assert s.use_cache is True and s.llm_backend == "live"
     assert s.self_consistency_runs == 3 and s.max_parallel_bills == 4
