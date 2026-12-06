@@ -6,6 +6,9 @@ a phone-friendly Streamlit app. The same code generates `output/level1.csv` and 
 
 ![phone view](docs/ui_screenshots/phone_2_result.png)
 
+**New to this?** Read [`HOW_TO_RUN.md`](HOW_TO_RUN.md): a plain-language step-by-step guide to start the app, add keys and fix common problems.
+The demo video shot list, written in simple English, is in [`../demo/script.md`](../demo/script.md).
+
 ## Runtime
 
 - Python **3.12**
