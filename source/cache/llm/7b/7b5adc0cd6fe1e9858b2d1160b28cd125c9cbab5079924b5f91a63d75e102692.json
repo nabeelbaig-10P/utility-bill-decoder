@@ -1,0 +1,165 @@
+{
+ "arrears": "0",
+ "bill_month": "SEP 26",
+ "charges": [
+  {
+   "amount_raw": "566",
+   "label_as_printed": "Subsidies",
+   "section_as_printed": "Bill Charges Breakdown",
+   "type": "subsidy"
+  }
+ ],
+ "current_bill": "8096",
+ "current_reading": "10107",
+ "due_date": "28 SEP 26",
+ "fpa_month_raw": "July 26",
+ "history": [
+  {
+   "bill_amount_raw": "2179",
+   "month_raw": "SEP25",
+   "payment_raw": "2179",
+   "units_raw": "179"
+  },
+  {
+   "bill_amount_raw": "2377",
+   "month_raw": "OCT25",
+   "payment_raw": "2476",
+   "units_raw": "192"
+  },
+  {
+   "bill_amount_raw": "2547",
+   "month_raw": "NOV25",
+   "payment_raw": "2547",
+   "units_raw": "191"
+  },
+  {
+   "bill_amount_raw": "2780",
+   "month_raw": "DEC25",
+   "payment_raw": "2780",
+   "units_raw": "189"
+  },
+  {
+   "bill_amount_raw": "2705",
+   "month_raw": "JAN26",
+   "payment_raw": "2705",
+   "units_raw": "182"
+  },
+  {
+   "bill_amount_raw": "2871",
+   "month_raw": "FEB26",
+   "payment_raw": "2871",
+   "units_raw": "182"
+  },
+  {
+   "bill_amount_raw": "10410",
+   "month_raw": "MAR26",
+   "payment_raw": "10410",
+   "units_raw": "201"
+  },
+  {
+   "bill_amount_raw": "7783",
+   "month_raw": "APR26",
+   "payment_raw": "7783",
+   "units_raw": "165"
+  },
+  {
+   "bill_amount_raw": "8520",
+   "month_raw": "MAY26",
+   "payment_raw": "8520",
+   "units_raw": "192"
+  },
+  {
+   "bill_amount_raw": "8026",
+   "month_raw": "JUN26",
+   "payment_raw": "8026",
+   "units_raw": "179"
+  },
+  {
+   "bill_amount_raw": "8027",
+   "month_raw": "JUL26",
+   "payment_raw": "8027",
+   "units_raw": "191"
+  },
+  {
+   "bill_amount_raw": "7895",
+   "month_raw": "AUG26",
+   "payment_raw": "7895",
+   "units_raw": "185"
+  }
+ ],
+ "image_quality": "good",
+ "is_electricity_bill": true,
+ "issue_date": "18 SEP 26",
+ "late_payment_lines": [
+  {
+   "amount_raw": "339",
+   "date_raw": "Till 01--CT",
+   "label": "L.P Surcharge"
+  },
+  {
+   "amount_raw": "678",
+   "date_raw": "After 01--CT",
+   "label": "L.P Surcharge"
+  },
+  {
+   "amount_raw": "8,906",
+   "date_raw": "Till 01--CT",
+   "label": "Payable After Due Date"
+  },
+  {
+   "amount_raw": "9,245",
+   "date_raw": "After 01--CT",
+   "label": "Payable After Due Date"
+  }
+ ],
+ "meter_multiplier_raw": "1",
+ "net_metering_evidence": [],
+ "notes_for_reader": "Digital LESCO bill with only subtotals in the charges breakdown; Subsidies printed as 566 without a sign. FPA month taken from Urdu note referring to July 26 consumption; installment, adjustments, W.E credit and lock open credit are 0.",
+ "other_printed_amounts": [
+  {
+   "amount_raw": "6782",
+   "label": "Net Electricity Charges"
+  },
+  {
+   "amount_raw": "8567",
+   "label": "Grand Total"
+  },
+  {
+   "amount_raw": "471",
+   "label": "Total FPA"
+  },
+  {
+   "amount_raw": "8,662",
+   "label": "Current electricity bill amount mentioned in Urdu subsidy note"
+  },
+  {
+   "amount_raw": "566",
+   "label": "Government subsidy mentioned in Urdu note"
+  }
+ ],
+ "payable_after_due_date": "9,245",
+ "payable_within_due_date": "8567",
+ "previous_reading": "9919",
+ "printed_percentages": [
+  {
+   "label": "Net Electricity Charges",
+   "percent_raw": "83.77"
+  },
+  {
+   "label": "Taxes",
+   "percent_raw": "16.23"
+  }
+ ],
+ "provider": "LESCO",
+ "provider_evidence": "LESCO logo and heading 'LAHORE ELECTRIC SUPPLY COMPANY', www.lesco.gov.pk",
+ "rate_lines": [],
+ "reading_date": "15 SEP 26",
+ "sanctioned_load_kw": "3",
+ "tariff": "A-1A(01)",
+ "taxes": [],
+ "total_charges": "7348",
+ "total_fpa_raw": "471",
+ "total_taxes": "1314",
+ "units_consumed": "188",
+ "unreadable_fields": []
+}

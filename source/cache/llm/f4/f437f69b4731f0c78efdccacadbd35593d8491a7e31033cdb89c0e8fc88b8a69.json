@@ -1,0 +1,137 @@
+{
+ "arrears": "39411 / 2",
+ "bill_month": "AUG 2026",
+ "charges": [],
+ "current_bill": "5501",
+ "current_reading": "22303",
+ "due_date": "09 SEP 26",
+ "fpa_month_raw": "",
+ "history": [
+  {
+   "bill_amount_raw": "52,906",
+   "month_raw": "AUG 25",
+   "payment_raw": "52,906",
+   "units_raw": "440"
+  },
+  {
+   "bill_amount_raw": "23,954",
+   "month_raw": "SEP 25",
+   "payment_raw": "25,632",
+   "units_raw": "407"
+  },
+  {
+   "bill_amount_raw": "15,558",
+   "month_raw": "OCT 25",
+   "payment_raw": "",
+   "units_raw": "243"
+  },
+  {
+   "bill_amount_raw": "27,502",
+   "month_raw": "NOV 25",
+   "payment_raw": "27,502",
+   "units_raw": "166"
+  },
+  {
+   "bill_amount_raw": "13,486",
+   "month_raw": "DEC 25",
+   "payment_raw": "",
+   "units_raw": "206"
+  },
+  {
+   "bill_amount_raw": "23,089",
+   "month_raw": "JAN 26",
+   "payment_raw": "23,089",
+   "units_raw": "124"
+  },
+  {
+   "bill_amount_raw": "12,775",
+   "month_raw": "FEB 26",
+   "payment_raw": "",
+   "units_raw": "187"
+  },
+  {
+   "bill_amount_raw": "31,115",
+   "month_raw": "MAR 26",
+   "payment_raw": "31,692",
+   "units_raw": "257"
+  },
+  {
+   "bill_amount_raw": "17,999",
+   "month_raw": "APR 26",
+   "payment_raw": "",
+   "units_raw": "264"
+  },
+  {
+   "bill_amount_raw": "47,317",
+   "month_raw": "MAY 26",
+   "payment_raw": "48,257",
+   "units_raw": "434"
+  },
+  {
+   "bill_amount_raw": "22,523",
+   "month_raw": "JUN 26",
+   "payment_raw": "",
+   "units_raw": "350"
+  },
+  {
+   "bill_amount_raw": "38,441",
+   "month_raw": "JUL 26",
+   "payment_raw": "",
+   "units_raw": "225"
+  }
+ ],
+ "image_quality": "fair",
+ "is_electricity_bill": true,
+ "issue_date": "29 AUG 26",
+ "late_payment_lines": [
+  {
+   "amount_raw": "176",
+   "date_raw": "Upto 14/09/26",
+   "label": "LP Surcharge"
+  },
+  {
+   "amount_raw": "351",
+   "date_raw": "After 14/09/26",
+   "label": "LP Surcharge"
+  },
+  {
+   "amount_raw": "45088",
+   "date_raw": "Upto 14/09/26",
+   "label": "Payable After Due Date"
+  },
+  {
+   "amount_raw": "45263",
+   "date_raw": "After 14/09/26",
+   "label": "Payable After Due Date"
+  }
+ ],
+ "meter_multiplier_raw": "1",
+ "net_metering_evidence": [],
+ "notes_for_reader": "Phone photo of a paper commercial bill with slight tilt and glare; Bill Charges Breakdown prints only subtotals (Subsidies, Installment, Adjustments blank). Arrears is printed as '39411 / 2'.",
+ "other_printed_amounts": [
+  {
+   "amount_raw": "3,777.49",
+   "label": "Net Electricity Charges"
+  },
+  {
+   "amount_raw": "44912",
+   "label": "Grand Total"
+  }
+ ],
+ "payable_after_due_date": "45263",
+ "payable_within_due_date": "44912",
+ "previous_reading": "22238",
+ "printed_percentages": [],
+ "provider": "LESCO",
+ "provider_evidence": "LESCO logo and heading 'LAHORE ELECTRIC SUPPLY COMPANY', www.lesco.gov.pk",
+ "rate_lines": [],
+ "reading_date": "26 AUG 26",
+ "sanctioned_load_kw": "1",
+ "tariff": "A-2a(04)",
+ "taxes": [],
+ "total_charges": "3,777.49",
+ "total_fpa_raw": "",
+ "total_taxes": "1,723.51",
+ "units_consumed": "65",
+ "unreadable_fields": []
+}

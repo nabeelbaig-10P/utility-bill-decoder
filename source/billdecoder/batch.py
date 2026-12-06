@@ -125,8 +125,8 @@ def run_batch(bills_dir: Path, templates_dir: Path, out_dir: Path, *,
             outcome = BillOutcome(
                 bill_id, True, time.monotonic() - start,
                 uncertain=sorted(k for k, v in fs.items() if v in ("uncertain", "missing")),
-                failed_checks=[str(v.get("name") or v.get("message") or v) if isinstance(v, dict) else str(v)
-                               for v in val if not (isinstance(v, dict) and v.get("ok", False))],
+                failed_checks=[str(v.get("name")) for v in val
+                               if isinstance(v, dict) and v.get("passed") is False],
             )
         except Exception as e:  # each bill is isolated
             cell = to_cell(empty_level1())

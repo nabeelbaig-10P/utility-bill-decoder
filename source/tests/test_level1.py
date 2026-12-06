@@ -63,3 +63,19 @@ def test_csv_cell_roundtrip():
     assert '""tariff""' in buf.getvalue()
     row = next(csv.reader(io.StringIO(buf.getvalue())))
     assert json.loads(row[1]) == d
+
+
+def test_subsidy_lines_are_always_negative():
+    from billdecoder.level1 import project
+    from billdecoder.schema import ExtendedBill, LineItem, Printed
+    from helpers import bill_from_golden, golden_paths
+    from billdecoder.materialize import materialize
+    b = materialize(bill_from_golden(golden_paths()[0]))[0]
+    b.charges = [LineItem(label_as_printed="Subsidies", section_as_printed="x", type="subsidy",
+                          amount=Printed(raw="3332", value=3332)),
+                 LineItem(label_as_printed="Relief", section_as_printed="x", type="subsidy",
+                          amount=Printed(raw="-120.5", value=-120.5)),
+                 LineItem(label_as_printed="Fixed", section_as_printed="x", type="fixed",
+                          amount=Printed(raw="50", value=50))]
+    amounts = [(c["type"], c["amount"]) for c in project(b)["charges"]]
+    assert amounts == [("subsidy", -3332), ("subsidy", -120.5), ("fixed", 50)]

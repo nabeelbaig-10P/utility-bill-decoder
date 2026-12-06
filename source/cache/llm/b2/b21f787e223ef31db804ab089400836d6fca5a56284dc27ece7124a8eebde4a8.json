@@ -1,0 +1,200 @@
+{
+ "arrears": "",
+ "bill_month": "APR 26",
+ "charges": [
+  {
+   "amount_raw": "938.5",
+   "label_as_printed": "COST OF ELECTRICITY",
+   "section_as_printed": "LESCO CHARGES",
+   "type": "energy"
+  },
+  {
+   "amount_raw": "193.60",
+   "label_as_printed": "FUEL PRICE ADJUSTMENT",
+   "section_as_printed": "LESCO CHARGES",
+   "type": "fpa"
+  },
+  {
+   "amount_raw": "38.27",
+   "label_as_printed": "F.C SURCHARGE",
+   "section_as_printed": "LESCO CHARGES",
+   "type": "surcharge"
+  },
+  {
+   "amount_raw": "31.19",
+   "label_as_printed": "QUARTERLY TARIFF ADJUSTMENT",
+   "section_as_printed": "LESCO CHARGES",
+   "type": "quarterly_adjustment"
+  },
+  {
+   "amount_raw": "400",
+   "label_as_printed": "FIXED CHARGES",
+   "section_as_printed": "LESCO CHARGES",
+   "type": "fixed"
+  }
+ ],
+ "current_bill": "1,678.50",
+ "current_reading": "6618",
+ "due_date": "29 APR 26",
+ "fpa_month_raw": "FEB-26",
+ "history": [
+  {
+   "bill_amount_raw": "1,198",
+   "month_raw": "APR-25",
+   "payment_raw": "1,198",
+   "units_raw": "103"
+  },
+  {
+   "bill_amount_raw": "1,797",
+   "month_raw": "MAY-25",
+   "payment_raw": "1,797",
+   "units_raw": "174"
+  },
+  {
+   "bill_amount_raw": "2,008",
+   "month_raw": "JUN-25",
+   "payment_raw": "2,008",
+   "units_raw": "194"
+  },
+  {
+   "bill_amount_raw": "2,066",
+   "month_raw": "JUL-25",
+   "payment_raw": "2,066",
+   "units_raw": "181"
+  },
+  {
+   "bill_amount_raw": "2,182",
+   "month_raw": "AUG-25",
+   "payment_raw": "2,182",
+   "units_raw": "177"
+  },
+  {
+   "bill_amount_raw": "1,820",
+   "month_raw": "SEP-25",
+   "payment_raw": "1,820",
+   "units_raw": "153"
+  },
+  {
+   "bill_amount_raw": "1,589",
+   "month_raw": "OCT-25",
+   "payment_raw": "1,589",
+   "units_raw": "135"
+  },
+  {
+   "bill_amount_raw": "717",
+   "month_raw": "NOV-25",
+   "payment_raw": "717",
+   "units_raw": "59"
+  },
+  {
+   "bill_amount_raw": "1,711",
+   "month_raw": "DEC-25",
+   "payment_raw": "1,711",
+   "units_raw": "123"
+  },
+  {
+   "bill_amount_raw": "2,473",
+   "month_raw": "JAN-26",
+   "payment_raw": "2,473",
+   "units_raw": "168"
+  },
+  {
+   "bill_amount_raw": "2,106",
+   "month_raw": "FEB-26",
+   "payment_raw": "2,106",
+   "units_raw": "136"
+  },
+  {
+   "bill_amount_raw": "3,033",
+   "month_raw": "MAR-26",
+   "payment_raw": "3,033",
+   "units_raw": "139"
+  }
+ ],
+ "image_quality": "good",
+ "is_electricity_bill": true,
+ "issue_date": "20 APR 26",
+ "late_payment_lines": [
+  {
+   "amount_raw": "71",
+   "date_raw": "04/05/26",
+   "label": "L.P.SURCHARGE (Upto 04/05/26)"
+  },
+  {
+   "amount_raw": "141",
+   "date_raw": "04/05/26",
+   "label": "L.P.SURCHARGE (After 04/05/26)"
+  },
+  {
+   "amount_raw": "1981",
+   "date_raw": "04/05/26",
+   "label": "PAYABLE AFTER DUE DATE (Upto 04/05/26)"
+  },
+  {
+   "amount_raw": "2051",
+   "date_raw": "04/05/26",
+   "label": "PAYABLE AFTER DUE DATE (After 04/05/26)"
+  }
+ ],
+ "meter_multiplier_raw": "1",
+ "net_metering_evidence": [],
+ "notes_for_reader": "Includes photo of meter dial with reading 06618.106 taken on 15-04-2026.",
+ "other_printed_amounts": [
+  {
+   "amount_raw": "231.5",
+   "label": "TOTAL FPA"
+  }
+ ],
+ "payable_after_due_date": "2051",
+ "payable_within_due_date": "1910",
+ "previous_reading": "6529",
+ "printed_percentages": [
+  {
+   "label": "ED@",
+   "percent_raw": "1.5%"
+  }
+ ],
+ "provider": "LESCO",
+ "provider_evidence": "LAHORE ELECTRIC SUPPLY COMPANY header and LESCO logo",
+ "rate_lines": [
+  {
+   "label": "GOP TARIFF",
+   "rate_raw": "10.540",
+   "units_raw": "89"
+  }
+ ],
+ "reading_date": "15 APR 26",
+ "sanctioned_load_kw": "2",
+ "tariff": "A-1a(01)",
+ "taxes": [
+  {
+   "amount_raw": "14.54",
+   "label_as_printed": "ELECTRICITY DUTY",
+   "section_as_printed": "GOVT. CHARGES",
+   "type": "electricity_duty"
+  },
+  {
+   "amount_raw": "256",
+   "label_as_printed": "GST",
+   "section_as_printed": "GOVT. CHARGES",
+   "type": "gst"
+  },
+  {
+   "amount_raw": "35",
+   "label_as_printed": "GST ON FPA",
+   "section_as_printed": "GOVT. CHARGES",
+   "type": "gst"
+  },
+  {
+   "amount_raw": "2.90",
+   "label_as_printed": "ED ON FPA",
+   "section_as_printed": "GOVT. CHARGES",
+   "type": "electricity_duty"
+  }
+ ],
+ "total_charges": "1601.56",
+ "total_fpa_raw": "231.5",
+ "total_taxes": "308.44",
+ "units_consumed": "89",
+ "unreadable_fields": []
+}

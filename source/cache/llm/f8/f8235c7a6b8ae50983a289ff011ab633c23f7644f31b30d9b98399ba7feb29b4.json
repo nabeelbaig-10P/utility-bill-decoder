@@ -1,0 +1,255 @@
+{
+ "arrears": "-0.53",
+ "bill_month": "Apr-26",
+ "charges": [
+  {
+   "amount_raw": "900.00",
+   "label_as_printed": "Fixed Charges",
+   "section_as_printed": "Bill Calculation",
+   "type": "fixed"
+  },
+  {
+   "amount_raw": "1,054.00",
+   "label_as_printed": "Variable Upto 100 Units (Protected)",
+   "section_as_printed": "Bill Calculation",
+   "type": "energy"
+  },
+  {
+   "amount_raw": "663.51",
+   "label_as_printed": "Variable Upto 200 Units (Protected)",
+   "section_as_printed": "Bill Calculation",
+   "type": "energy"
+  },
+  {
+   "amount_raw": "52.91",
+   "label_as_printed": "Uniform Quarterly Adjustment",
+   "section_as_printed": "Bill Calculation",
+   "type": "quarterly_adjustment"
+  },
+  {
+   "amount_raw": "125.27",
+   "label_as_printed": "FCA :Feb-26",
+   "section_as_printed": "Bill Calculation",
+   "type": "fpa"
+  },
+  {
+   "amount_raw": "64.93",
+   "label_as_printed": "Additional Surcharge (PHL)",
+   "section_as_printed": "Bill Calculation",
+   "type": "surcharge"
+  }
+ ],
+ "current_bill": "3,430.24",
+ "current_reading": "8970",
+ "due_date": "21st Apr 2026",
+ "fpa_month_raw": "Feb-26",
+ "history": [
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Apr 2025",
+   "payment_raw": "",
+   "units_raw": "141"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "May 2025",
+   "payment_raw": "",
+   "units_raw": "138"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Jun 2025",
+   "payment_raw": "",
+   "units_raw": "197"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Jul 2025",
+   "payment_raw": "",
+   "units_raw": "239"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Aug 2025",
+   "payment_raw": "",
+   "units_raw": "203"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Sep 2025",
+   "payment_raw": "",
+   "units_raw": "176"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Oct 2025",
+   "payment_raw": "",
+   "units_raw": "173"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Nov 2025",
+   "payment_raw": "",
+   "units_raw": "187"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Dec 2025",
+   "payment_raw": "",
+   "units_raw": "124"
+  },
+  {
+   "bill_amount_raw": "2,780.55",
+   "month_raw": "Jan 2026",
+   "payment_raw": "2780.00",
+   "units_raw": "96"
+  },
+  {
+   "bill_amount_raw": "2,782.51",
+   "month_raw": "Feb 2026",
+   "payment_raw": "2783.00",
+   "units_raw": "88"
+  },
+  {
+   "bill_amount_raw": "2,577.31",
+   "month_raw": "Mar 2026",
+   "payment_raw": "2577.00",
+   "units_raw": "115"
+  },
+  {
+   "bill_amount_raw": "",
+   "month_raw": "Apr 2026",
+   "payment_raw": "",
+   "units_raw": "151"
+  }
+ ],
+ "image_quality": "good",
+ "is_electricity_bill": true,
+ "issue_date": "07-Apr-2026",
+ "late_payment_lines": [
+  {
+   "amount_raw": "Rs.3,574",
+   "date_raw": "Till 22-Apr - 24-Apr",
+   "label": "Till 22-Apr - 24-Apr"
+  },
+  {
+   "amount_raw": "Rs.3,716",
+   "date_raw": "After 24-Apr",
+   "label": "After 24-Apr"
+  },
+  {
+   "amount_raw": "3,574",
+   "date_raw": "22-Apr - 24-Apr",
+   "label": "Amount Payable from 22-Apr - 24-Apr with 5% LPS"
+  },
+  {
+   "amount_raw": "3,716",
+   "date_raw": "after 24-Apr-26",
+   "label": "Amount Payable after 24-Apr-26 with 10% LPS"
+  }
+ ],
+ "meter_multiplier_raw": "",
+ "net_metering_evidence": [],
+ "notes_for_reader": "Digital K-Electric bill in good condition.",
+ "other_printed_amounts": [
+  {
+   "amount_raw": "175.00",
+   "label": "Security Deposit"
+  },
+  {
+   "amount_raw": "2,576.47",
+   "label": "Opening Balance"
+  },
+  {
+   "amount_raw": "-2,577.00",
+   "label": "Payments/Adjustment"
+  },
+  {
+   "amount_raw": "-0.53",
+   "label": "Remaining Dues"
+  },
+  {
+   "amount_raw": "143.03",
+   "label": "Late Payment Surcharge (5%)"
+  },
+  {
+   "amount_raw": "286.06",
+   "label": "Late Payment Surcharge (10%)"
+  }
+ ],
+ "payable_after_due_date": "3,716",
+ "payable_within_due_date": "3,430",
+ "previous_reading": "8819",
+ "printed_percentages": [
+  {
+   "label": "ENERGY CHARGES",
+   "percent_raw": "83.39 %"
+  },
+  {
+   "label": "TAXES AND DUTIES",
+   "percent_raw": "16.61 %"
+  }
+ ],
+ "provider": "KE",
+ "provider_evidence": "KE logo and K-Electric layout",
+ "rate_lines": [
+  {
+   "label": "Fixed Charges",
+   "rate_raw": "300.0000",
+   "units_raw": "3.00"
+  },
+  {
+   "label": "Variable Upto 100 Units (Protected)",
+   "rate_raw": "10.5400",
+   "units_raw": "100.00"
+  },
+  {
+   "label": "Variable Upto 200 Units (Protected)",
+   "rate_raw": "13.0100",
+   "units_raw": "51.00"
+  },
+  {
+   "label": "Uniform Quarterly Adjustment",
+   "rate_raw": "0.3504",
+   "units_raw": "151.00"
+  },
+  {
+   "label": "FCA :Feb-26",
+   "rate_raw": "1.4235",
+   "units_raw": "88"
+  },
+  {
+   "label": "Additional Surcharge (PHL)",
+   "rate_raw": "0.4300",
+   "units_raw": "151.00"
+  }
+ ],
+ "reading_date": "03-Apr-26",
+ "sanctioned_load_kw": "3",
+ "tariff": "A1-R",
+ "taxes": [
+  {
+   "amount_raw": "29.41",
+   "label_as_printed": "Electricity Duty",
+   "section_as_printed": "Bill Calculation",
+   "type": "electricity_duty"
+  },
+  {
+   "amount_raw": "520.21",
+   "label_as_printed": "Sales Tax u/s 3(1)*",
+   "section_as_printed": "Bill Calculation",
+   "type": "gst"
+  },
+  {
+   "amount_raw": "20.00",
+   "label_as_printed": "MUCT (KMC)",
+   "section_as_printed": "Bill Calculation",
+   "type": "municipal_tax"
+  }
+ ],
+ "total_charges": "2,860.62",
+ "total_fpa_raw": "125.27",
+ "total_taxes": "569.62",
+ "units_consumed": "151",
+ "unreadable_fields": []
+}

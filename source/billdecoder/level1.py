@@ -17,6 +17,8 @@ def _entries(items: list[LineItem]) -> list[dict[str, Any]]:
         a = i.amount.value
         if a is None or a == 0:
             continue
+        if i.type == "subsidy":  # guide 5.4: subsidy and relief lines are recorded as negative
+            a = -abs(a)
         out.append({"type": i.type, "amount": a})
     return out
 

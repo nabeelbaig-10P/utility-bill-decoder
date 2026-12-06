@@ -71,3 +71,15 @@ def test_identical_second_run(tmp_path):
         h.append([hashlib.sha256((tmp_path / name / f).read_bytes()).hexdigest()
                   for f in ("level1.csv", "level2.csv")])
     assert h[0] == h[1]
+
+
+def test_failed_checks_lists_only_checks_with_passed_false(tmp_path):
+    bills, t = setup(tmp_path)
+
+    def rf(data, filename, use_cache=True):
+        return SimpleNamespace(level1=dict(L1, tariff="x"), field_status={},
+                               validation=[{"name": "a", "passed": True}, {"name": "b", "passed": False},
+                                           {"name": "c", "passed": None}])
+    rep = run_batch(bills, t, tmp_path / "o", read_fn=rf, answer_fn=answer_fn,
+                    to_cell=lambda d: json.dumps(d, separators=(",", ":")))
+    assert all(o.failed_checks == ["b"] for o in rep.outcomes)
