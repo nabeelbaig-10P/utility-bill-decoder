@@ -163,7 +163,7 @@ Never cut P0.
 
 ## Phase 2: Extraction (Level 1)
 
-### [ ] T2.1 Extraction prompt `prompts/extract.md` (P0)
+### [x] T2.1 Extraction prompt `prompts/extract.md` (P0)
 Structure:
 1. Role and goal: read an electricity bill image and fill the schema with values **exactly as printed**.
 2. Hard rules: copy amounts as printed into `raw` (keep `CR`, signs, commas). Use null for blank, grey-boxed or
@@ -180,7 +180,7 @@ Structure:
   recomputes it from `raw` and logs any mismatch as a warning.
 - **Done when:** the prompt file exists, loads through `prompts.py`, and is under ~2,500 words.
 
-### [ ] T2.2 Provider hint files `prompts/providers/{ke,lesco,iesco}.md` (P0)
+### [x] T2.2 Provider hint files `prompts/providers/{ke,lesco,iesco}.md` (P0)
 Write these from your T0.3 notes. Each file is a short list of **general layout rules** for that provider, with
 no bill-specific values. Starting hypotheses to confirm or delete against the train images:
 - **LESCO/IESCO (WAPDA/PITC format):** header has TARIFF (e.g. `A-1a(01)`), LOAD/S.LOAD, BILL MONTH,
@@ -218,7 +218,7 @@ Soft checks. Each returns `{name, passed, detail, fields}` and **never changes v
 - history months are consecutive; printed percentages add up to about 100
 - **Done when:** unit tests cover pass, fail and skip for every check.
 
-### [ ] T2.5 Consensus and focused re-read `consensus.py` (P0)
+### [x] T2.5 Consensus and focused re-read `consensus.py` (P0)
 Deterministic merge of the candidates, field by field:
 1. Equal after normalization → take it, status `agreed`.
 2. Different → if exactly one candidate passes the related checks from T2.4 → `math_resolved`.
