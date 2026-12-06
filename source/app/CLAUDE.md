@@ -53,7 +53,7 @@ app/
 ├── streamlit_app.py      page config, theme CSS injection, language switch, st.navigation
 ├── pages/
 │   ├── my_bill.py        upload → progress → hero → trust banner → details → history → ask
-│   ├── compare.py        (P2) two bills side by side
+│   ├── compare.py        two bills side by side
 │   ├── create_results.py batch CSV generation for judges
 │   └── help.py           FAQ, how it works, installer notes
 ├── components/           upload.py, progress.py, hero.py, trust.py, details.py, history.py, ask.py, errors.py
