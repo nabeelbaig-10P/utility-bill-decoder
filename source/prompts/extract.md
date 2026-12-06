@@ -35,7 +35,7 @@ Charge types: energy (cost of units used: Variable Upto ... Units, Cost of Elect
 Tax types: gst (sales tax / GST, including GST on FPA), electricity_duty (ED), income_tax, municipal_tax (municipal or local charges printed under taxes, e.g. MUCT (KMC)), other_tax (extra tax, further tax, TV fee, anything else in the tax section).
 
 # Extra fields (used for answering questions later)
-- history: the printed usage / billing history, OLDEST to NEWEST, one row per printed month, with month_raw as printed, units_raw, bill_amount_raw and payment_raw (each "" if not printed or blank). A bar-chart history gives only units. Include the current month if the history includes it. Keep negative units as printed.
+- history: the printed usage / billing history, OLDEST to NEWEST, one row per printed month, with month_raw as printed, units_raw, bill_amount_raw and payment_raw (each "" if not printed or blank). A bar-chart history gives only units. Always include the YEAR in month_raw (e.g. "Apr 2025"): when the chart prints years as separate headers above groups of months, combine each month with its group's year. Include the current month if the history includes it. Keep negative units as printed.
 - printed_percentages: any printed percentage shares (e.g. energy charges 83.39 % / taxes 16.61 %) with their labels.
 - meter_multiplier_raw: the printed MF / multiplier if any.
 - rate_lines: printed per-unit rates or slab rows (label, rate, units).

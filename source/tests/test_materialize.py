@@ -52,3 +52,27 @@ def test_goldens_roundtrip():
         out, warnings = materialize(bill_from_golden(p))
         assert warnings == []
         assert out.units_consumed.value is not None
+
+
+def _bill_with_history(month_raws, bill_month="Apr-26"):
+    from billdecoder.schema import ExtendedBill, HistoryRow, Printed
+    base = bill_from_golden(golden_paths()[0]).model_copy(deep=True)
+    base.bill_month = Printed(raw=bill_month, value=None)
+    base.history = [HistoryRow(month_raw=m, units=Printed(raw="100", value=None)) for m in month_raws]
+    return base
+
+
+def test_bare_month_names_get_years_from_bill_month_anchor():
+    names = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"]
+    out, warns = materialize(_bill_with_history(names))
+    assert [h.month for h in out.history] == ["2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09",
+                                              "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03",
+                                              "2026-04"]
+    assert not [w for w in warns if "month" in w]
+
+
+def test_partial_years_are_completed_and_inconsistent_names_stay_none():
+    out, _ = materialize(_bill_with_history(["Jan 2026", "Feb", "Mar", "Apr"]))
+    assert [h.month for h in out.history] == ["2026-01", "2026-02", "2026-03", "2026-04"]
+    out, warns = materialize(_bill_with_history(["Jan", "Feb", "Jul", "Apr"]))  # Jul is out of sequence
+    assert out.history[2].month is None and any("history[2]" in w for w in warns)

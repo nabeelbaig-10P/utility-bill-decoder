@@ -2,11 +2,11 @@
  "bill_id": "IESCO_0004",
  "_verified": false,
  "_notes": [
-  "UNSURE: Subsidies 3332 shown as a subsidy charge (-3332). Alternative: charges=[].",
   "UNSURE: 'Total FPA 267' is printed in the right column, not as a charge line; not included. Alternative: a fpa charge 267.",
   "total_charges = 'Total Electricity Charges 6102'; net 2770 not used.",
   "Low-resolution screenshot; history digits may be misread (Jun26 payment 3600, Jul26 bill 566).",
-  "payable_after highest of 3674 (till 12-Oct-26) and 3812 (after)."
+  "payable_after highest of 3674 (till 12-Oct-26) and 3812 (after).",
+  "UNSURE: 'Subsidies 3332' printed as a subtotal-style row in the breakdown; golden uses charges=[] (alternative: one subsidy charge of -3332). Sum check against total_charges 6102 only makes sense with charges=[]."
  ],
  "level1": {
   "provider": "IESCO",
@@ -19,12 +19,7 @@
   "previous_reading": 9301,
   "current_reading": 9459,
   "units_consumed": 158,
-  "charges": [
-   {
-    "type": "subsidy",
-    "amount": -3332
-   }
-  ],
+  "charges": [],
   "total_charges": 6102,
   "taxes": [],
   "total_taxes": 498,

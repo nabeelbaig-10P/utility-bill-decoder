@@ -42,6 +42,48 @@ def _fill(p: Printed | None, parser: Parser, name: str, warnings: list[str]) -> 
     return Printed(raw=p.raw, value=value)
 
 
+def _month_index(ym: str) -> int:
+    return int(ym[:4]) * 12 + int(ym[5:7]) - 1
+
+
+def _index_ym(idx: int) -> str:
+    return f"{idx // 12:04d}-{idx % 12 + 1:02d}"
+
+
+def _bare_month(raw: str | None) -> int | None:
+    """Month number if the printed text is a month name without a year (e.g. 'Apr')."""
+    if not raw or not raw.strip():
+        return None
+    word = raw.strip().strip(".")
+    probe = nz.parse_month(f"{word} 2000")
+    return int(probe[5:7]) if probe else None
+
+
+def _infer_history_years(out: ExtendedBill) -> None:
+    """History is printed oldest to newest as consecutive months. Rows with a bare month name get their year
+    by counting from an anchor row: the last row with a full month, or the newest row when its month name
+    equals the bill month. A name that disagrees with the consecutive sequence stays None."""
+    rows = out.history
+    if not rows or all(h.month for h in rows):
+        return
+    anchor = next((i for i in range(len(rows) - 1, -1, -1) if rows[i].month), None)
+    if anchor is None:
+        bm = nz.parse_month(out.bill_month.raw) if out.bill_month and out.bill_month.raw else None
+        last = len(rows) - 1
+        if bm and _bare_month(rows[last].month_raw) == int(bm[5:7]):
+            rows[last].month = bm
+            anchor = last
+    if anchor is None:
+        return
+    base = _month_index(rows[anchor].month)
+    for i, h in enumerate(rows):
+        if h.month:
+            continue
+        expected = _index_ym(base + (i - anchor))
+        if _bare_month(h.month_raw) == int(expected[5:7]):
+            h.month = expected
+
+
 def materialize(bill: ExtendedBill) -> tuple[ExtendedBill, list[str]]:
     warnings: list[str] = []
     out = bill.model_copy(deep=True)
@@ -53,8 +95,10 @@ def materialize(bill: ExtendedBill) -> tuple[ExtendedBill, list[str]]:
     for section in ("charges", "taxes"):
         for i, item in enumerate(getattr(out, section)):
             item.amount = _fill(item.amount, nz.parse_amount, f"{section}[{i}]", warnings)
-    for i, h in enumerate(out.history):
+    for h in out.history:
         h.month = nz.parse_month(h.month_raw)
+    _infer_history_years(out)
+    for i, h in enumerate(out.history):
         if h.month_raw and h.month_raw.strip() and h.month is None:
             warnings.append(f"history[{i}].month: could not parse printed text")
         h.units = _fill(h.units, nz.parse_number, f"history[{i}].units", warnings)

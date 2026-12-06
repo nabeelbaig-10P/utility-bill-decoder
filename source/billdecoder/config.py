@@ -94,7 +94,7 @@ def load_settings(env_file: str | Path | None = SOURCE_DIR / ".env") -> Settings
         raise ConfigError(f"GEMINI_MEDIA_RESOLUTION must be low, medium, high or ultra_high, got {res!r}")
 
     return Settings(
-        extractor_a=parse_model_spec(g("EXTRACTOR_A", "google:gemini-3.1-pro-preview")),
+        extractor_a=parse_model_spec(g("EXTRACTOR_A", "google:gemini-3.8-flash")),
         extractor_b=parse_model_spec(g("EXTRACTOR_B", "anthropic:claude-opus-5-5")),
         router_model=parse_model_spec(g("ROUTER_MODEL", "anthropic:claude-sonnet-5-5")),
         fallback_qa_model=parse_model_spec(g("FALLBACK_QA_MODEL", "anthropic:claude-opus-5-5")),

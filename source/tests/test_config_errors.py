@@ -7,7 +7,7 @@ from billdecoder.config import ConfigError, ModelSpec, Settings, load_settings, 
 
 
 def test_parse_model_spec_ok():
-    assert parse_model_spec("google:gemini-3.1-pro-preview") == ModelSpec("google", "gemini-3.1-pro-preview")
+    assert parse_model_spec("google:gemini-3.8-flash") == ModelSpec("google", "gemini-3.1-pro-preview")
     assert parse_model_spec(" anthropic:claude-opus-5-5 ") == ModelSpec("anthropic", "claude-opus-5-5")
 
 

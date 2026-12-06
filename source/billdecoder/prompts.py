@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-PROMPT_VERSION = "p1"
+PROMPT_VERSION = "p2"
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
 
 
