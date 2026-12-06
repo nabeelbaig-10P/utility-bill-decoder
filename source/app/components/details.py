@@ -83,7 +83,7 @@ def _paying_chart(parts: list[tuple[str, float]]) -> alt.Chart:
     names = [n for n, _ in parts]
     return (alt.Chart(pd.DataFrame(rows))
             .mark_bar(size=70)
-            .encode(x=alt.X("start:Q", title=t("details.axis_amount")), x2="end:Q",
+            .encode(x=alt.X("start:Q", title=t("details.axis_amount"), axis=alt.Axis(labels=False, ticks=False)), x2="end:Q",
                     y=alt.Y("row:N", axis=None),
                     color=alt.Color("name:N", title=t("details.axis_category"),
                                     scale=alt.Scale(domain=names, range=_CHART_COLORS[:len(names)]),

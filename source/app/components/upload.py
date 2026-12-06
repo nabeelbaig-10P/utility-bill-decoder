@@ -10,14 +10,20 @@ from app.i18n import rtl, t
 
 ACCEPTED = ["png", "jpg", "jpeg", "webp", "heic"]
 SAMPLE_DIR = Path(__file__).resolve().parents[3] / "train" / "bills"
-SAMPLE_STEMS = ("KESC_0008", "LESCO_0005", "IESCO_0004")
+SAMPLE_PREFIXES = ("KESC", "LESCO", "IESCO")  # one sample per provider
+
+
+def _provider_label(path: Path) -> str:
+    return {"KESC": "K-Electric", "LESCO": "LESCO", "IESCO": "IESCO"}.get(path.stem.split("_")[0], "")
 
 
 def sample_files() -> list[Path]:
     """Up to three train bills (one per provider) offered as samples."""
     found = []
-    for stem in SAMPLE_STEMS:
-        found += sorted(SAMPLE_DIR.glob(f"{stem}.*"))[:1]
+    for prefix in SAMPLE_PREFIXES:
+        candidates = sorted(SAMPLE_DIR.glob(f"{prefix}_*.*"))
+        if candidates:
+            found.append(candidates[-1])  # general rule: the highest-numbered train bill of each provider
     return found
 
 
@@ -44,7 +50,7 @@ def render() -> tuple[bytes, str] | None:
     samples = sample_files()
     cols = st.columns(max(len(samples), 1))
     for i, (col, path) in enumerate(zip(cols, samples), start=1):
-        if col.button(t("upload.sample_button", n=i), key=f"sample_{i}", use_container_width=True):
+        if col.button(t("upload.sample_button", provider=_provider_label(path)), key=f"sample_{i}", use_container_width=True):
             picked = (path.read_bytes(), path.name)
     with st.expander(t("tips.title")):
         for k in ("tips.flat", "tips.light", "tips.corners"):

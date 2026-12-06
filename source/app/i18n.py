@@ -38,7 +38,7 @@ STRINGS: dict[str, dict[str, str]] = {
     "upload.camera_toggle": _s("Use my camera instead", "اس کے بجائے کیمرا استعمال کریں"),
     "upload.camera_label": _s("Take a photo of your bill", "اپنے بل کی تصویر لیں"),
     "upload.sample_heading": _s("No bill handy? Try a sample", "بل پاس نہیں؟ نمونہ آزمائیں"),
-    "upload.sample_button": _s("Try sample {n}", "نمونہ {n} آزمائیں"),
+    "upload.sample_button": _s("Try a {provider} sample", "{provider} کا نمونہ آزمائیں"),
     "upload.privacy": _s("Your photo is used only to read this bill. We don't keep names, addresses or account numbers.",
                          "آپ کی تصویر صرف اس بل کو پڑھنے کے لیے استعمال ہوتی ہے۔ ہم نام، پتے یا اکاؤنٹ نمبر محفوظ نہیں کرتے۔"),
     "upload.thumb_caption": _s("Your bill. Tap to see it larger.", "آپ کا بل۔ بڑا دیکھنے کے لیے دبائیں۔"),
