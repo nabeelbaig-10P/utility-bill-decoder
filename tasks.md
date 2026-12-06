@@ -63,7 +63,7 @@ Never cut P0.
   pixel size, rotation or tilt, notes), then a "Layout notes" section per provider (KE, LESCO, IESCO).
 - **Done when:** every image and template row is accounted for, and layout notes exist for all three providers.
 
-### [ ] T0.4 Question catalogue (P0)
+### [x] T0.4 Question catalogue (P0)
 - From `test/csv/level2.csv`, list the unique `(question_id, question)` pairs (expect Q1–Q12).
 - For each question write: what it means in plain words; possible ambiguities and how we'll handle
   them (pick one reading and say so, or answer both); fields needed; exact or estimate; the intent
