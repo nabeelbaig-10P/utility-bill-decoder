@@ -99,6 +99,36 @@ def read_bill(image_bytes: bytes, filename: str, *, use_cache: bool = True,
         raise ModelError(f"Unexpected error while reading the bill: {type(e).__name__}: {e}") from e
 
 
+def read_bill_pages(pages: list[tuple[bytes, str]], *, use_cache: bool = True,
+                    progress: Progress | None = None, client=None,
+                    settings: Settings | None = None) -> BillResult:
+    """Read every page of one bill with read_bill, then merge (see pages.merge_pages)."""
+    from billdecoder import pages as pages_mod
+    if not pages:
+        raise ModelError("No pages were given.")
+    progress = progress or _noop
+    settings = settings or load_settings()
+    n = len(pages)
+    if n == 1:
+        return read_bill(pages[0][0], pages[0][1], use_cache=use_cache, progress=progress,
+                         client=client, settings=settings)
+    results: list[BillResult] = []
+    errors: list[BillDecoderError] = []
+    for i, (data, name) in enumerate(pages):
+        def page_progress(key: str, msg: str, frac: float, _i: int = i) -> None:
+            progress(key, msg, round((_i + frac) / n * 0.95, 4))
+        try:
+            results.append(read_bill(data, name, use_cache=use_cache, progress=page_progress,
+                                     client=client, settings=settings))
+        except BillDecoderError as e:
+            errors.append(e)
+    if not results:
+        raise errors[0]
+    merged = pages_mod.merge_pages(results)
+    progress("finishing", "Finishing up", 1.0)
+    return merged
+
+
 def answer_question(result: BillResult, question: str, *, use_cache: bool = True) -> Answer:
     from billdecoder.qa import router  # imported lazily: qa package is built separately
     return router.answer(result, question, use_cache=use_cache)
