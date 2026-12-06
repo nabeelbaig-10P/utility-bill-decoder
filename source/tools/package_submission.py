@@ -13,7 +13,12 @@ EXCLUDE_PARTS = {".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "node_m
 EXCLUDE_NAMES = {".env"}
 
 
+OUTPUT_SUFFIXES = {".csv", ".xlsx", ".json"}  # the portal rejects anything else inside output/
+
+
 def _skip(rel: Path) -> bool:
+    if rel.parts and rel.parts[0] == "output" and rel.suffix.lower() not in OUTPUT_SUFFIXES:
+        return True
     return bool(set(rel.parts) & EXCLUDE_PARTS) or rel.name in EXCLUDE_NAMES or rel.suffix == ".pyc"
 
 

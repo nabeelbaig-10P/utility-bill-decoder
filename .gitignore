@@ -8,3 +8,4 @@ dist/
 /tmp
 .idea/
 .agents/
+output/run_report.md

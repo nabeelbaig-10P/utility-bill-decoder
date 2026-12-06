@@ -13,6 +13,15 @@ def make_tree(root):
         p.write_text("x")
 
 
+def test_output_folder_has_only_csv_xlsx_json(tmp_path):
+    make_tree(tmp_path)
+    (tmp_path / "output" / "run_report.md").write_text("x")
+    (tmp_path / "output" / "extra.json").write_text("{}")
+    out = build_zip(tmp_path, tmp_path / "dist" / "submission.zip")
+    names = [n for n in zipfile.ZipFile(out).namelist() if n.startswith("output/")]
+    assert sorted(names) == ["output/extra.json", "output/level1.csv", "output/level2.csv"]
+
+
 def test_zip_contains_only_submission_folders_and_no_secrets(tmp_path):
     make_tree(tmp_path)
     out = build_zip(tmp_path, tmp_path / "dist" / "submission.zip")
