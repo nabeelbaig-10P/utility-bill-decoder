@@ -7,7 +7,7 @@ a phone-friendly Streamlit app. The same code generates `output/level1.csv` and 
 ![phone view](docs/ui_screenshots/phone_2_result.png)
 
 **New to this?** Read [`HOW_TO_RUN.md`](HOW_TO_RUN.md): a plain-language step-by-step guide to start the app, add keys and fix common problems.
-The demo video shot list, written in simple English, is in [`../demo/script.md`](../demo/script.md).
+A demo video of the app is in [`../demo/demo.mp4`](../demo/demo.mp4).
 
 ## Runtime
 
@@ -135,4 +135,4 @@ bills fresh. A new bill needs a key.
 - The goldens in `eval/goldens/train/` are written by the developer's AI reading and are marked `_verified: false`.
 
 ## Demo
-See `demo/script.md` for the shot list (the recorded video, if present, is `demo/demo.mp4`).
+The recorded demo (under 3 minutes: start the app, upload a bill, see the details, ask questions, create both CSV files) is `demo/demo.mp4`.
