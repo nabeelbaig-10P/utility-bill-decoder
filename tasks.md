@@ -119,7 +119,7 @@ Never cut P0.
 - **Done when:** tests show a cache hit returns the identical dict, a trajectory line is written per call,
   the fake backend raises on a miss, and a live smoke call works through `doctor`.
 
-### [ ] T1.3 Image handling `imaging.py` (P0)
+### [x] T1.3 Image handling `imaging.py` (P0)
 - `prepare(image_bytes, filename) -> PreparedImage`: open png/jpg/jpeg/webp/heic, apply EXIF
   transpose, convert to RGB, compute the sha256 of the original bytes (the bill's identity), and re-encode
   as high-quality PNG for the models.
@@ -147,7 +147,7 @@ Never cut P0.
 - **Done when:** JSON schemas generate for both providers' structured-output modes. Both providers
   accept the same schema, or a documented transform makes them accept it.
 
-### [ ] T1.5 Normalization `normalize.py` (P0)
+### [x] T1.5 Normalization `normalize.py` (P0)
 - Amounts: strip `Rs`, `Rs.`, `PKR`, `/-`, commas and spaces. A `CR` suffix, a leading or trailing minus,
   or parentheses means negative. Convert Urdu/Arabic-Indic digits (۰–۹, ٠–٩) to ASCII. `-`, blank and `N/A`
   become null. Return an int if printed without decimals, a float if printed with decimals

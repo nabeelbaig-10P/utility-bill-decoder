@@ -3,6 +3,7 @@ from __future__ import annotations
 
 
 class BillDecoderError(Exception):
+    retryable = False
     default_user_message = "Something went wrong while reading your bill. Please try again."
 
     def __init__(self, tech_detail: str = "", user_message: str | None = None) -> None:
@@ -31,6 +32,7 @@ class MissingApiKey(BillDecoderError):
 
 
 class ModelError(BillDecoderError):
+    retryable = True
     default_user_message = "We couldn't reach the reading service just now. Please try again in a minute."
 
 
@@ -39,4 +41,5 @@ class ModelTimeout(ModelError):
 
 
 class RateLimited(BillDecoderError):
+    retryable = True
     default_user_message = "The reading service is busy. Please wait a minute and try again."
