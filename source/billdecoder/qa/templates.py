@@ -103,12 +103,17 @@ def _q4(d: AnswerData, bill: ExtendedBill) -> str:
         return (f"If you pay after the due date you would pay {n['diff_text']} more: the bill shows "
                 f"{n['after_text']} payable after the due date against {n['within_text']} within it "
                 "(computed as that difference, since no separate surcharge line is printed).")
-    parts = [f"{t['label']}{' (' + t['date'] + ')' if t['date'] else ''} {t['text']}" for t in n["tiers"]]
-    out = f"The bill prints these late payment surcharges: {'; '.join(parts)}."
+    def _when(t: dict) -> str:
+        date = (t["date"] or "").strip()
+        return f" ({date})" if date and date.lower() not in (t["label"] or "").lower() else ""
+
+    parts = [f"{t['label']}{_when(t)} {t['text']}" for t in n["tiers"]]
+    out = f"The bill prints these late payment amounts: {'; '.join(parts)}."
     if len(parts) > 1:
         out += f" The highest is {n['highest_text']}."
     if n.get("after_text") and n.get("within_text"):
-        out += f" Payable after the due date is {n['after_text']}, against {n['within_text']} within it."
+        extra = f", so {n['extra_text']} more" if n.get("extra_text") else ""
+        out += f" Payable after the due date is {n['after_text']}, against {n['within_text']} within it{extra}."
     return out
 
 
@@ -177,7 +182,9 @@ def _q8(d: AnswerData, bill: ExtendedBill) -> str:
         else:
             bits.append(f"{ML(p['month'])} shows {money(p['paid'])} paid against a bill of {money(p['bill'])}")
     if len(bits) > 4:
-        bits = bits[:4] + [f"{len(bits) - 4} more months show the same kind of gap"]
+        extra = len(bits) - 4
+        tail = "1 more month shows" if extra == 1 else f"{extra} more months show"
+        bits = bits[:4] + [f"{tail} the same kind of gap"]
     return (f"No, not every bill was paid in full in the {n['checked']} months checked: {'; '.join(bits)}. "
             "Paid means a payment covering the billed amount is printed.")
 

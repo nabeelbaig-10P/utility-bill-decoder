@@ -1,0 +1,19 @@
+Stability 100.0% of fields identical across 2 runs (cache off)
+  arrears: 100%
+  bill_month: 100%
+  charges: 100%
+  current_bill: 100%
+  current_reading: 100%
+  due_date: 100%
+  issue_date: 100%
+  payable_after_due_date: 100%
+  payable_within_due_date: 100%
+  previous_reading: 100%
+  provider: 100%
+  reading_date: 100%
+  sanctioned_load_kw: 100%
+  tariff: 100%
+  taxes: 100%
+  total_charges: 100%
+  total_taxes: 100%
+  units_consumed: 100%

@@ -244,6 +244,14 @@ def test_q8_long_list_is_capped():
     assert "more months" in t and len(sentences(t)) <= 4
 
 
+def test_q8_singular_when_exactly_one_extra_month():
+    months = ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05"]
+    b = make_bill(bill_month="2025-07", units_consumed=1,
+                  history=[("2025-06", 100, 500, 500)] + [(m, 100, 500, None) for m in months])
+    _, t = ask("payment_history_check", b)
+    assert "1 more month " in t and "1 more months" not in t
+
+
 def test_thousands_separator_in_units():
     _, t = ask("history_extremes", make_bill(bill_month="2026-01", units_consumed=1, history=[("2026-01", 1017, None, None)]))
     assert "1,017 units" in t

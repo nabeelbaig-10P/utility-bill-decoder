@@ -208,8 +208,10 @@ def late_payment(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
     within, after = num(bill.payable_within_due_date), num(bill.payable_after_due_date)
     if tiers:
         top = max(tiers, key=lambda t: t["value"])
+        extra = fmt.money(after - within, computed=True) if within is not None and after is not None else None
         return AnswerData(answer_kind="exact", fields_used=["late_payment_lines"],
                           numbers={"tiers": tiers, "highest_text": top["text"], "computed": False,
+                                   "extra_text": extra,
                                    "within_text": fmt.pmoney(bill.payable_within_due_date),
                                    "after_text": fmt.pmoney(bill.payable_after_due_date)},
                           steps=[f"{len(tiers)} printed surcharge lines; highest {top['text']}"])
@@ -603,6 +605,8 @@ def estimate_cost_for_units(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> 
 @handler(Intent.estimate_savings)
 def estimate_savings(bill: ExtendedBill, f: Facts, p: dict[str, Any]) -> AnswerData:
     q = dict(p)
+    if "units_reduction" not in q and isinstance(q.get("units"), (int, float)):
+        q["units_reduction"] = q["units"]  # the router passes the number of units as "units"
     if "units_reduction" not in q and isinstance(q.get("percent"), (int, float)) and f.current_units:
         q["units_reduction"] = f.current_units * q["percent"] / 100
     r = _cpu_estimate(bill, f, q, "units_reduction", "estimate savings", "how many units you want to save")

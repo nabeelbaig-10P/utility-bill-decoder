@@ -1,0 +1,10 @@
+{
+ "confidence": 0.97,
+ "direction": "",
+ "include_current": "unknown",
+ "intent": "estimate_savings",
+ "label": "",
+ "months": -1,
+ "threshold": -1,
+ "units": 50
+}
