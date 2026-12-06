@@ -371,7 +371,7 @@ steps recorded for the "how we worked this out" text:
 - **Done when:** tests show all 12 template questions route to their intended handler, and 20 paraphrases
   (write them) route correctly through the cached router.
 
-### [ ] T4.5 Fallback answerer `qa/fallback.py` (P1)
+### [x] T4.5 Fallback answerer `qa/fallback.py` (P1)
 - For `other` intents in the app: the LLM gets the ExtendedBill JSON, the Facts, the image and the answer
   rules from guide 6.1 (`prompts/fallback_answer.md`). It has one tool, `calculate(expression)`, which
   evaluates arithmetic safely with Python `ast`, plus `+ - * / ( ) round abs min max sum`, nothing else.

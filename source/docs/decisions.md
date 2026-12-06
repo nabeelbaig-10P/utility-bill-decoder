@@ -9,3 +9,4 @@
 | 2026-12-06 | Bake-off reader A: gemini-4-hydrogen vs gemini-3.8-flash | 98.9% vs 98.9% (same single mismatch) | tie, kept 3.8-flash (cached); see docs/model_selection.md |
 | 2026-12-06 | Stability: 2 cache-off runs on train | 100% identical fields | target was 98% |
 | 2026-12-06 | Q4 wording (no duplicated dates, extra over within-due), router units param for savings, Q8 singular | n/a | found by running the app's questions live |
+| 2026-12-06 | Added prompts/fallback_answer.md and router.md without bumping PROMPT_VERSION (p2) | n/a | new files have no cache entries so nothing stale can be served; bumping would invalidate all committed extractions. Bump if either file is edited later |

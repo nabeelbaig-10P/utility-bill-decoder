@@ -17,7 +17,8 @@ except Exception:  # noqa: BLE001
     pass
 
 from app.i18n import LANG_OPTIONS, t  # noqa: E402
-from app.pages import create_results, help as help_page, my_bill  # noqa: E402
+from app import i18n_compare  # noqa: E402,F401
+from app.pages import compare, create_results, help as help_page, my_bill  # noqa: E402
 
 st.set_page_config(page_title="Bill Helper", page_icon="⚡", layout="centered",
                    initial_sidebar_state="collapsed")
@@ -51,6 +52,7 @@ def main() -> None:
     pages = {
         t("nav.section_main"): [
             st.Page(my_bill.render, title=t("nav.my_bill"), icon="⚡", url_path="my-bill", default=True),
+            st.Page(compare.render, title=t("nav.compare"), icon="⚖️", url_path="compare"),
             st.Page(help_page.render, title=t("nav.help"), icon="❓", url_path="help"),
         ],
         t("nav.section_judges"): [
