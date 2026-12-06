@@ -196,7 +196,7 @@ no bill-specific values. Starting hypotheses to confirm or delete against the tr
   payable within the due date and the amount after it.
 - **Done when:** each file has only rules you confirmed on the images, plus a "seen variations" list.
 
-### [ ] T2.3 Extractor `extract.py` (P0)
+### [x] T2.3 Extractor `extract.py` (P0)
 - `extract_once(prepared, spec, run_index) -> ExtendedBill`: send the full image plus the 3 zoom tiles
   (label them in the prompt: "Image 1 = full bill; Images 2–4 = zoomed top/middle/bottom"), using the
   extraction prompt and schema. Validate with Pydantic. On a schema failure, retry once with the
@@ -206,7 +206,7 @@ no bill-specific values. Starting hypotheses to confirm or delete against the tr
 - If either reader says `is_electricity_bill=false` and the other agrees, raise `NotAnElectricityBill`.
 - **Done when:** `python -m billdecoder.read_one <train bill>` prints both candidates and the time taken.
 
-### [ ] T2.4 Validation checks `validate.py` (P0)
+### [x] T2.4 Validation checks `validate.py` (P0)
 Soft checks. Each returns `{name, passed, detail, fields}` and **never changes values**:
 - `current_reading − previous_reading == units_consumed` (also try × meter_multiplier; skip if any is null)
 - `sum(charges) == total_charges` (tolerance ±1 PKR for rounding on the printed bill)
@@ -235,13 +235,13 @@ Deterministic merge of the candidates, field by field:
 - **Done when:** unit tests with synthetic candidates cover every branch, and the merge is a pure function
   (the same inputs always give the same output).
 
-### [ ] T2.6 Level 1 projection `level1.py` (P0)
+### [x] T2.6 Level 1 projection `level1.py` (P0)
 - `project(bill) -> dict` with exactly the 18 keys in guide order. Charge and tax entries are `{type, amount}`
   only. Numbers stay numbers. Values are null when unavailable. Lists are `[]` when empty.
 - `to_csv_cell(d)`: `json.dumps(d, ensure_ascii=False, separators=(",", ":"))` on one line.
 - **Done when:** tests check key order, types, a null case, an empty-list case, and a CR → negative case.
 
-### [ ] T2.7 Pipeline entry `pipeline.read_bill` (P0)
+### [x] T2.7 Pipeline entry `pipeline.read_bill` (P0)
 - `read_bill(image_bytes, filename, *, use_cache=True, progress=None) -> BillResult`, where
   `progress(step_key, message, fraction)` drives the UI status text. Steps: `opening`, `reading`,
   `double_checking`, `rereading` (only if needed), `finishing`.
@@ -267,7 +267,7 @@ measuring the pipeline against them, and improving prompts, consensus and normal
 - Note: you are also a Claude model, so your reading can share mistakes with extractor B. User verification matters.
 - **Done when:** all train goldens exist and the user has been asked to verify them.
 
-### [ ] T3.2 Facts from the guide as fixed tests (P0)
+### [x] T3.2 Facts from the guide as fixed tests (P0)
 These come from the guide's KESC_0008 examples. They're fixed truths, so put them in `tests/test_guide_facts.py`:
 - provider `KE`, tariff `A1-R`, sanctioned_load_kw `3`
 - taxes: sales tax (gst) 520.21, electricity duty 29.41, MUCT (KMC) (municipal_tax) 20.00 → sum 569.62
@@ -277,7 +277,7 @@ These come from the guide's KESC_0008 examples. They're fixed truths, so put the
 - 3430.24 − 569.62 = 2860.62 (expect total_charges = 2860.62 **if it is printed**, so confirm on the image)
 - **Done when:** these tests pass against the cached pipeline output for KESC_0008.
 
-### [ ] T3.3 Eval runner `eval/run_eval.py` (P0)
+### [x] T3.3 Eval runner `eval/run_eval.py` (P0)
 - Runs the pipeline on a split (cache on by default, `--no-cache` optional) and compares against the goldens.
 - Scoring per Level 1 field: exact match after normalization. Lists must match as multisets of
   `(type, amount)`. Correct null = correct.
@@ -314,7 +314,7 @@ These come from the guide's KESC_0008 examples. They're fixed truths, so put the
 
 ## Phase 4: Questions (Level 2)
 
-### [ ] T4.1 Derived facts `facts.py` (P0)
+### [x] T4.1 Derived facts `facts.py` (P0)
 A pure function `compute(bill) -> Facts`. Every derived number is calculated here in Python, with the
 steps recorded for the "how we worked this out" text:
 - tax total (printed, or the sum of lines if not printed, and say which), tax share % of current_bill,
@@ -329,7 +329,7 @@ steps recorded for the "how we worked this out" text:
 - printed percentages as printed
 - **Done when:** unit tests on a fixture bill check every fact, including null inputs (fact = None with a reason).
 
-### [ ] T4.2 Intents and handlers `qa/handlers.py` (P0)
+### [x] T4.2 Intents and handlers `qa/handlers.py` (P0)
 - Define an `Intent` enum that covers **every question in docs/questions.md** and the common free-form
   questions. Starting set (adjust to the real 12): `amount_to_pay`, `due_date`, `late_payment`,
   `units_used`, `meter_reading_check`, `tax_total_and_share`, `charge_breakdown`, `specific_line`
@@ -347,7 +347,7 @@ steps recorded for the "how we worked this out" text:
   give the same answer, say so (as the guide's sample does).
 - **Done when:** every intent has a handler with tests, including a missing-data test.
 
-### [ ] T4.3 Answer templates `qa/templates.py` (P0)
+### [x] T4.3 Answer templates `qa/templates.py` (P0)
 - Turn `AnswerData` into English, deterministically. Style (matches the guide's samples):
   sentence 1 is the direct answer. Then the supporting numbers. Then the breakdown or notes. Then the
   interpretation, if any. 1–4 sentences, plain words.
@@ -360,7 +360,7 @@ steps recorded for the "how we worked this out" text:
 - **Done when:** a snapshot test for each intent shows stable text, and the guide's two sample answers
   are reproduced in substance for KESC_0008 (same numbers, same structure).
 
-### [ ] T4.4 Question routing `qa/router.py` + `qa/registry.yaml` (P0)
+### [x] T4.4 Question routing `qa/router.py` + `qa/registry.yaml` (P0)
 - Step 1, registry: normalize the question text (lowercase, collapse whitespace, strip punctuation). If it
   matches an entry in `registry.yaml` → `(intent, params)`. The registry maps **question wording to a calculation
   type, never to an answer**. Seed it with the 12 template questions from docs/questions.md.
@@ -382,7 +382,7 @@ steps recorded for the "how we worked this out" text:
 - Refuse politely if a question is not about the bill, or if it asks for personal identifiers.
 - **Done when:** tests with the fake backend cover a grounded answer, an ungrounded-number retry and an off-topic question.
 
-### [ ] T4.6 Pipeline entry `pipeline.answer_question` (P0)
+### [x] T4.6 Pipeline entry `pipeline.answer_question` (P0)
 - `answer_question(result, question, *, use_cache=True) -> Answer` with `text`, `answer_kind`, `steps`,
   `fields_used`, `intent`, `source` (`registry` | `router` | `fallback`).
 - Also add `python -m billdecoder.ask <image> "<question>"`.
@@ -393,7 +393,7 @@ steps recorded for the "how we worked this out" text:
 
 ## Phase 5: Batch and CSVs (M1)
 
-### [ ] T5.1 Batch runner `batch.py` (P0)
+### [x] T5.1 Batch runner `batch.py` (P0)
 - Read both templates with the `csv` module, keeping the row order. Find each image by `bill_id` (any of
   png/jpg/jpeg/webp/heic). Process bills in parallel (`MAX_PARALLEL_BILLS`), each bill isolated with try/except.
 - Level 1: one JSON cell per row. Level 2: compute the answer for each `(bill_id, question)`.
@@ -405,7 +405,7 @@ steps recorded for the "how we worked this out" text:
 - **Done when:** the run produces both files, and a second run with the cache gives byte-identical CSVs
   (check with sha256).
 
-### [ ] T5.2 Submission checker `check_submission.py` (P0)
+### [x] T5.2 Submission checker `check_submission.py` (P0)
 Checks, each with a clear ✓/✗ line:
 - same row count, same order, identical `bill_id`/`question_id`/`question` as the templates, same headers
 - no empty `json` or `answer` cell; every JSON parses; all 18 keys present in order; types valid
@@ -415,7 +415,7 @@ Checks, each with a clear ✓/✗ line:
 - answers are English (no Urdu script) and not boilerplate-only
 - **Done when:** the checker passes on the generated output and fails on 3 deliberately broken temp copies (tests).
 
-### [ ] T5.3 Run on the test bills → M1 (P0)
+### [x] T5.3 Run on the test bills → M1 (P0)
 - Run the batch on the test bills, then the checker. Open each test bill image and spot-check its Level 1 JSON
   and 3–4 answers. Fix systematic errors in code or prompts (never in the CSV), then re-run.
 - Tell the user: "M1 reached. output/ is ready. Please submit version 1 now," plus the count of
@@ -430,7 +430,7 @@ Audience: a non-technical person, often on a phone, maybe not confident in Engli
 one clear next step, uses plain words, has a tooltip on anything unfamiliar, and has a placeholder example in
 every input. The UI only calls `billdecoder.pipeline`.
 
-### [ ] T6.1 App shell, theme and navigation (P0)
+### [x] T6.1 App shell, theme and navigation (P0)
 - `app/streamlit_app.py`: `st.set_page_config(page_title="Bill Helper", page_icon="⚡", layout="centered",
   initial_sidebar_state="collapsed")`. Use `st.navigation` with pages: **My Bill** (default),
   **Compare Bills** (T7.1, hidden until built), **Create Result Files** (in a "For judges" section),
@@ -443,7 +443,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - A language switch at the top right (segmented control: `English | اردو`). Its choice is stored in session state.
 - **Done when:** the app starts, all pages open, and nothing overflows at 390 px width.
 
-### [ ] T6.2 Copy deck, i18n and glossary (P0)
+### [x] T6.2 Copy deck, i18n and glossary (P0)
 - `app/i18n.py`: every visible string lives here with `en` and `ur` keys. No hardcoded UI text in pages.
   Urdu renders right-to-left inside `<div dir="rtl">`. **Level 2 answers stay in English** (a challenge rule).
   In Urdu mode, show a small note: "جوابات انگریزی میں ہیں" (answers are in English).
@@ -456,7 +456,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - **Done when:** a simple heuristic test (an AST scan of `app/pages` and `app/components` for English
   sentence literals) finds no UI text outside i18n, and every glossary entry has both languages.
 
-### [ ] T6.3 Upload screen (P0)
+### [x] T6.3 Upload screen (P0)
 - A hero title and a one-line promise: "Understand your electricity bill in plain words." /
   "اپنا بجلی کا بل آسان الفاظ میں سمجھیں". Below it: "Works with K-Electric, LESCO and IESCO bills."
 - One large card, "Add your bill photo", with `st.file_uploader` (png, jpg, jpeg, webp, heic). Tooltip: "Take a
@@ -473,7 +473,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - **Done when:** uploading, the camera and the sample buttons all lead to the reading step, and the screen fits a
   phone without horizontal scrolling.
 
-### [ ] T6.4 Reading progress (P0)
+### [x] T6.4 Reading progress (P0)
 - `st.status` with friendly step text driven by the pipeline's `progress` callback:
   "Opening your photo…" → "Reading your bill (this can take up to a minute)…" → "Double-checking the
   numbers with a second reader…" → ("Looking closer at a few numbers…") → "Done!". Add a progress bar.
@@ -481,7 +481,7 @@ every input. The UI only calls `billdecoder.pipeline`.
   never calls the models again.
 - **Done when:** progress text changes during a live read, and switching pages or tabs doesn't re-read the bill.
 
-### [ ] T6.5 Bill summary hero (P0)
+### [x] T6.5 Bill summary hero (P0)
 - The first card after reading answers "how much, by when":
   **"Pay Rs 3,430 by 22 Sep 2026"** (large), then "After this date: Rs 3,773 (Rs 343 more)".
   If the due date is in the future, add a chip: "5 days left" / "Due today". If it has passed, say neutrally
@@ -493,7 +493,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - **Done when:** the KESC_0008 sample shows correct numbers in the hero and tiles, and null values show
   "Not shown on bill".
 
-### [ ] T6.6 Details: readings, charges, taxes (P0)
+### [x] T6.6 Details: readings, charges, taxes (P0)
 - **Meter readings card:** "Previous reading 12,345 → This month 12,496 = 151 units", with ✓ if it matches the
   printed units or ⚠ "The printed units differ from the readings (this can happen with a meter multiplier)".
 - **"What you're paying for" card:** a simple horizontal stacked bar (energy · other charges · taxes) with
@@ -506,7 +506,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - **Done when:** every Level 1 field appears somewhere, every line item has an explanation, and the cards
   look right at 390 px.
 
-### [ ] T6.7 Trust: verification badges (P0)
+### [x] T6.7 Trust: verification badges (P0)
 - A banner above the details: "✓ We read your bill twice with two different AI readers. 16 of 18 details
   matched." If there are uncertain fields: "⚠ 2 details need a quick look. Please compare them with your paper bill."
 - For each field and line: ✓ (agreed / math / re-read) · ⚠ "Please check" (uncertain), with a tooltip "Our two
@@ -514,7 +514,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - A "Checks we ran" expander: each validation check in plain words with ✓/✗ (e.g. "Charges add up to the total").
 - **Done when:** a fixture with an uncertain field shows ⚠ in the banner and on that row.
 
-### [ ] T6.8 Usage history chart (P1)
+### [x] T6.8 Usage history chart (P1)
 - An Altair bar chart of the printed history (oldest → newest), with the current month highlighted in the
   primary color and an average line. The y-axis says "Units", and the x-axis uses short month labels. Tooltips
   show month, units and bill amount. 220–260 px tall, full width.
@@ -522,7 +522,7 @@ every input. The UI only calls `billdecoder.pipeline`.
   (from Facts). If there's no history: "Your bill doesn't show past months."
 - **Done when:** the chart renders for each train bill with history and degrades gracefully without it.
 
-### [ ] T6.9 Ask about your bill (P0)
+### [x] T6.9 Ask about your bill (P0)
 - Section title: "Ask about your bill". Six suggested questions as tappable pills (`st.pills` or
   buttons): "How much tax am I paying?" · "What if I pay late?" · "How many units did I use?" ·
   "Is this bill higher than last month?" · "What is FPA?" · "What's my average monthly use?". A tap asks
@@ -534,7 +534,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - A spinner with "Thinking…" while answering. Errors show inside the bubble with a "Try again" button.
 - **Done when:** the pills and free text work, and the template questions give the same text as the CSV.
 
-### [ ] T6.10 Error and empty states (P0)
+### [x] T6.10 Error and empty states (P0)
 - Every `BillDecoderError` shows `st.error` with the user message (Appendix C) plus **one action button**
   ("Try another photo", "Try again"), and a "Technical details" expander with `tech_detail` for judges.
 - Missing API key: the main area says the app isn't set up yet, in plain words. The Help page explains the fix for the
@@ -545,7 +545,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - **Done when:** each error path is triggered in tests (corrupt file, tiny image, not-a-bill fixture, no keys,
   simulated model failure) and shows the right message and action.
 
-### [ ] T6.11 Create Result Files page (for judges) (P0)
+### [x] T6.11 Create Result Files page (for judges) (P0)
 - Intro: "Create level1.csv and level2.csv for a folder of bills."
 - Three text inputs with placeholders and tooltips: "Folder with bill pictures" (`../test/bills`),
   "Folder with the CSV templates" (`../test/csv`), "Save results to" (`../output`). Validate that the folders
@@ -558,7 +558,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - Show the equivalent command line in a small code box ("Prefer the terminal? Run: …").
 - **Done when:** the page produces the same files as the CLI (same sha256 with the cache on).
 
-### [ ] T6.12 Help page (P1)
+### [x] T6.12 Help page (P1)
 - Plain-language FAQ (en + ur): What does this app do? · Which bills work? · Is my data safe? · Why do
   some details say "Not shown on bill"? · What does ⚠ mean? · What is a unit? · What are arrears?
   · Why are answers in English?
@@ -577,7 +577,7 @@ every input. The UI only calls `billdecoder.pipeline`.
   · Urdu mode is right-to-left with no clipped text · the main path works with no sidebar.
 - **Done when:** the checklist is ticked with evidence (screenshots seen or the user confirmed).
 
-### [ ] T6.14 UI tests (P0)
+### [x] T6.14 UI tests (P0)
 - Use `streamlit.testing.v1.AppTest` with `LLM_BACKEND=fake`: the app starts with no keys; the sample bill
   button shows the hero with the correct amount; tapping a pill shows an answer; the Urdu toggle changes the
   title; the error state appears for a not-a-bill fixture; the Create Result Files page validates bad folders.
