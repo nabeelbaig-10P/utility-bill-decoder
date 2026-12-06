@@ -23,7 +23,12 @@ def step_text(step: str) -> str:
 
 
 def read_with_progress(data: bytes, name: str, *, use_cache: bool = True) -> BillResult:
-    """Read a bill while showing a status box and progress bar. Raises BillDecoderError."""
+    """Read a one-page bill while showing a status box and progress bar. Raises BillDecoderError."""
+    return read_pages_with_progress([(data, name)], use_cache=use_cache)
+
+
+def read_pages_with_progress(pages: list[tuple[bytes, str]], *, use_cache: bool = True) -> BillResult:
+    """Read a bill of one or more pages with a status box. One page uses read_bill. Raises BillDecoderError."""
     status = st.status(step_text("opening"), expanded=True)
     with status:
         bar = st.progress(0.0)
@@ -33,7 +38,10 @@ def read_with_progress(data: bytes, name: str, *, use_cache: bool = True) -> Bil
         bar.progress(min(max(float(fraction), 0.0), 1.0))
 
     try:
-        result = pipeline.read_bill(data, name, use_cache=use_cache, progress=on_progress)
+        if len(pages) == 1:
+            result = pipeline.read_bill(pages[0][0], pages[0][1], use_cache=use_cache, progress=on_progress)
+        else:
+            result = pipeline.read_bill_pages(pages, use_cache=use_cache, progress=on_progress)
     except BillDecoderError:
         status.update(state="error")
         raise

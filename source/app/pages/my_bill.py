@@ -1,7 +1,6 @@
 """Page: My Bill. upload -> progress -> hero -> trust -> details -> history -> ask."""
 from __future__ import annotations
 
-import hashlib
 import importlib
 
 import streamlit as st
@@ -33,6 +32,7 @@ def _render_late(result) -> None:
 
 def render() -> None:
     uploads, results, errs = _store()
+    page_sets = st.session_state.setdefault("page_sets", {})
     slot = st.empty()
     sha = st.session_state.get("current_sha")
     if sha is None:
@@ -40,21 +40,21 @@ def render() -> None:
             picked = upload.render()
         if picked is None:
             return
-        data, name = picked
-        sha = hashlib.sha256(data).hexdigest()
-        uploads[sha] = (data, name)
+        sha = upload.page_key(picked)
+        uploads[sha] = picked[0]
+        page_sets[sha] = picked
         errs.pop(sha, None)
         st.session_state["current_sha"] = sha
     slot.empty()
     if sha not in uploads:
         errors.reset_session()
         st.rerun()
-    data, name = uploads[sha]
-    upload.thumbnail(data)
+    pages = page_sets.get(sha) or [uploads[sha]]
+    upload.thumbnails(pages)
 
     if sha not in results and sha not in errs:
         try:
-            results[sha] = progress.read_with_progress(data, name)
+            results[sha] = progress.read_pages_with_progress(pages)
         except BillDecoderError as e:
             errs[sha] = e
     if sha in errs:
@@ -64,6 +64,7 @@ def render() -> None:
     result = results[sha]
     hero.render(result)
     errors.partial_banner(result)
+    errors.front_only_hint(result, len(pages))
     trust.render(result)
     _render_late(result)
     errors.start_over_button()

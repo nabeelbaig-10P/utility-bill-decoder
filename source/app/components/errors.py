@@ -5,7 +5,7 @@ from collections.abc import Callable
 
 import streamlit as st
 
-from app import i18n_bill  # noqa: F401
+from app import i18n_bill, i18n_pages  # noqa: F401
 from app.i18n import STRINGS, t
 from billdecoder.errors import BillDecoderError
 from billdecoder.schema import BillResult
@@ -46,6 +46,24 @@ def is_partial(result: BillResult) -> bool:
 def partial_banner(result: BillResult) -> None:
     if is_partial(result):
         st.info(t("err.partial"), icon="ℹ️")
+
+
+def is_front_only(result: BillResult, page_count: int) -> bool:
+    """True when a single page gave only front-page facts (dates and amount due, no charges, taxes or readings)."""
+    l1 = result.level1
+    if page_count != 1:
+        return False
+    if l1.get("payable_within_due_date") is None and l1.get("due_date") is None:
+        return False
+    if l1.get("charges") or l1.get("taxes"):
+        return False
+    return all(l1.get(k) is None for k in ("total_charges", "total_taxes", "previous_reading", "current_reading"))
+
+
+def front_only_hint(result: BillResult, page_count: int) -> None:
+    if is_front_only(result, page_count):
+        st.info(t("pages.front_only"), icon="📄")
+        st.button(t("pages.add_back"), key="add_back_page", on_click=reset_session, use_container_width=True)
 
 
 def start_over_button() -> None:
