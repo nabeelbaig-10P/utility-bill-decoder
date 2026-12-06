@@ -7,6 +7,7 @@ from typing import Any
 from .. import facts as facts_mod
 from .. import pii, prompts
 from ..schema import Answer, BillResult
+from . import fallback as fallback_mod
 from . import registry
 from .handlers import HANDLERS, Intent
 from .templates import render
@@ -88,6 +89,11 @@ def answer(result: BillResult, question: str, *, use_cache: bool = True, client:
         decision = route(question, client=client, settings=settings, use_cache=use_cache)
         intent, params, source = decision.intent, decision.params, decision.source
         fallback = intent == "other"
+        if fallback:
+            try:  # free-form answerer; any model error drops to the safe summary below
+                return fallback_mod.answer_free_form(result, question, client=client, settings=settings)
+            except Exception:  # noqa: BLE001
+                pass
         if fallback:
             intent, source = "bill_summary", "fallback"
         enum = Intent(intent)
