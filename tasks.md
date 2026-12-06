@@ -33,7 +33,7 @@ Never cut P0.
 
 ## Phase 0: Setup and understanding
 
-### [ ] T0.1 Create the project skeleton (P0)
+### [x] T0.1 Create the project skeleton (P0)
 - Create the `source/` layout from CLAUDE.md, with empty `__init__.py` files and
   `source/docs/decisions.md` (header: date | change | eval before → after | why).
 - `.gitignore`: `.env`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `dist/`, `*.zip`, `/tmp`.
@@ -42,7 +42,7 @@ Never cut P0.
   (use a `conftest.py` fixture if pytest.ini can't set env vars).
 - **Done when:** `cd source && python -c "import billdecoder, app"` works and `pytest -q` runs (0 tests is fine).
 
-### [ ] T0.2 Install and pin dependencies (P0)
+### [x] T0.2 Install and pin dependencies (P0)
 - Python 3.12 venv. Direct runtime dependencies: `google-genai`, `anthropic`, `pydantic` (v2), `pillow`,
   `pillow-heif` (iPhone HEIC photos), `tenacity`, `python-dotenv`, `pyyaml`, `streamlit`, `altair`,
   `pandas`. Dev: `pytest`, `ruff`.
@@ -50,7 +50,7 @@ Never cut P0.
   Pin only direct dependencies, not the whole `pip freeze`.
 - **Done when:** a fresh venv installs from both files without errors and `streamlit --version` runs.
 
-### [ ] T0.3 Data inventory (P0)
+### [x] T0.3 Data inventory (P0)
 - List every file in `train/bills/` and `test/bills/`. Read both CSV templates. Check that every row's
   `bill_id` has an image (`bill_id` = file name without extension; `KESC_*` → provider `KE`) and that every
   image appears in the templates. Report counts. The guide says 10 test bills, but the folder may hold
