@@ -71,7 +71,7 @@ Never cut P0.
 - Save `source/docs/questions.md`.
 - **Done when:** every unique question has an intent, its data needs and an ambiguity note.
 
-### [ ] T0.5 Keys and the doctor command (P0)
+### [x] T0.5 Keys and the doctor command (P0)
 - Write `source/.env.example` (see T8.2). Ask the user to create `source/.env` with `GOOGLE_API_KEY`
   and `ANTHROPIC_API_KEY`. Both are recommended; one is enough to run.
 - Write `python -m billdecoder.doctor`. It loads config, reports which keys are present (never prints
@@ -95,7 +95,7 @@ Never cut P0.
   `user_message` is plain English that a non-technical person understands (copy in Appendix C).
 - **Done when:** unit tests cover config parsing (bad model spec → clear error) and each error has a user message.
 
-### [ ] T1.2 LLM layer `billdecoder/llm/` (P0)
+### [x] T1.2 LLM layer `billdecoder/llm/` (P0)
 - `base.py`: `ModelSpec(provider, model)`, and
   `LLMClient.generate_json(task, prompt, images, json_schema, spec, run_index=0) -> dict` plus a
   `generate_with_tools(...)` used only by the fallback answerer.
@@ -129,7 +129,7 @@ Never cut P0.
 - Don't deskew or binarize. Vision models handle tilt better than naive preprocessing.
 - **Done when:** tests cover an EXIF-rotated JPEG, a corrupt file, a tiny image, and the tile count and overlap.
 
-### [ ] T1.4 Schemas `schema.py` (P0)
+### [x] T1.4 Schemas `schema.py` (P0)
 - `Printed`: `{raw: str | None, value: number | str | None}`, where raw is the text as printed.
 - `LineItem`: `label_as_printed`, `section_as_printed`, `type` (enum from guide 5.4), `amount: Printed`.
 - `HistoryRow`: `month_raw`, `month` (YYYY-MM), `units`, `bill_amount`, `payment` (all optional).
