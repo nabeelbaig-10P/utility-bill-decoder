@@ -87,6 +87,12 @@ from the bill or a calculator result; otherwise it returns a safe summary instea
 
 If only one provider key is present, the same reader runs `SELF_CONSISTENCY_RUNS` times and fields are majority-voted.
 
+**Development probes (not part of the solution):** while choosing models I briefly called other models to test
+availability and speed (Gemini 3.1 Pro preview, 3.5 / 3.7 flash, 3.1 flash-lite, Gemini 4 argon / carbon / neon / hydrogen,
+and Claude Fable 5.2). These calls appear in `logs/trajectory.jsonl` with task names `doctor`, `timing` and `schema_probe`,
+plus a train-set bake-off with `gemini-4-hydrogen` (see `docs/model_selection.md`). The code's defaults and every
+submitted result use only the three models in the table above.
+
 **OCR:** none. **Ready-made invoice extraction services:** none (not allowed by the rules).
 
 **AI coding tools used to write the code:** Claude Code (Claude Sonnet 5.5 and Claude subagents), with

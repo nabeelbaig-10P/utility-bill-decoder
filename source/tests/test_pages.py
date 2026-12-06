@@ -95,7 +95,7 @@ def test_one_page_equals_read_bill(settings):
     one = pipeline.read_bill(img, "a.png", client=_two_stubs(settings), settings=settings)
     many = pipeline.read_bill_pages([(img, "a.png")], client=_two_stubs(settings), settings=settings)
     a, b = one.model_dump(), many.model_dump()
-    a["timings"].pop("total_s"), b["timings"].pop("total_s")
+    a.pop("timings"), b.pop("timings")  # timings are wall-clock measurements, not results
     assert a == b
 
 
