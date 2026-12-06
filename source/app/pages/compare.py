@@ -112,13 +112,13 @@ def _row(label_key: str, tip_key: str, va: str, vb: str, diff: str) -> None:
     ca, cb = st.columns(2)
     ca.metric(f"{t(label_key)} · {t('cmp.bill_a')}", va, help=t(tip_key))
     cb.metric(f"{t(label_key)} · {t('cmp.bill_b')}", vb, help=t(tip_key))
-    st.markdown(rtl(f"**{html.escape(diff)}**"), unsafe_allow_html=True)
+    st.markdown(rtl(f"**{html.escape(diff, quote=False)}**"), unsafe_allow_html=True)
 
 
 def _cards(a: BillResult, b: BillResult) -> None:
     la, lb = a.level1, b.level1
     st.subheader(t("cmp.results"))
-    st.markdown(rtl(html.escape(summary(la, lb))), unsafe_allow_html=True)
+    st.markdown(rtl(html.escape(summary(la, lb), quote=False)), unsafe_allow_html=True)
     rows = (
         ("payable_within_due_date", "cmp.pay", "cmp.tip_pay", fmt.money, "cmp.less"),
         ("units_consumed", "cmp.units", "cmp.tip_units", fmt.units, "cmp.fewer"),

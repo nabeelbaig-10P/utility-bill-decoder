@@ -30,4 +30,4 @@ therefore returns as `null`; the golden itself is marked uncertain). A single-mo
 - **Router: `anthropic:claude-sonnet-5-5`** (maps unfamiliar question wording to an intent with a union-free JSON schema; the 12 template
   questions never reach it because the registry matches them first).
 - **Stability:** two cache-off runs of the train set gave 100% identical Level 1 fields (`logs/stability_run.txt`).
-- Not used: `FALLBACK_QA_MODEL` is configured but no free-form LLM answerer is implemented.
+- **Free-form fallback answerer: `anthropic:claude-opus-5-5`** (`FALLBACK_QA_MODEL`): only for app questions outside the known intents, text-only, number-grounded.

@@ -73,9 +73,11 @@ python -m eval.stability --split train --runs 2   # re-reads with the cache off
 | Reader A (vision extraction) | `gemini-3.8-flash` | Google Gemini API (`google-genai`) |
 | Reader B (vision extraction, independent second reader) | `claude-opus-5-5` | Anthropic API (`anthropic`) |
 | Question router (maps unfamiliar wording to a known intent) | `claude-sonnet-5-5` | Anthropic API |
+| Free-form fallback answerer (questions that match no known intent, app only) | `claude-opus-5-5` (`FALLBACK_QA_MODEL`) | Anthropic API |
 
-`FALLBACK_QA_MODEL` is read by the config but no free-form LLM answerer exists yet, so no call uses it.
-Questions that do not map to a known intent get a safe summary from the bill's printed numbers.
+The fallback answerer receives only the extracted values (no image), may use a safe calculator, and every number in its answer must come
+from the bill or a calculator result; otherwise it returns a safe summary instead. The 12 challenge questions never reach it.
+
 If only one provider key is present, the same reader runs `SELF_CONSISTENCY_RUNS` times and fields are majority-voted.
 
 **OCR:** none. **Ready-made invoice extraction services:** none (not allowed by the rules).
@@ -121,7 +123,7 @@ bills fresh. A new bill needs a key.
 - Heavily damaged, very blurry or cropped photos may give `null` fields.
 - Unseen layouts depend on the models; arithmetic mismatches printed on the bill itself show up as failed checks in `output/run_report.md`.
 - Estimates (Q10-Q12 and the app's what-if questions) use only the bill's own numbers: no tariff slabs, no seasonality.
-- Questions outside the known intents get a bill summary, not a reasoned answer (no free-form LLM answerer).
+- Questions outside the known intents are answered by a number-grounded LLM fallback; if it cannot ground its numbers it returns a bill summary instead.
 - Urdu UI strings are machine-written and should be reviewed by a native speaker. Answers are always English.
 - The goldens in `eval/goldens/train/` are written by the developer's AI reading and are marked `_verified: false`.
 

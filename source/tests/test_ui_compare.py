@@ -137,5 +137,6 @@ def test_page_appears_in_navigation_after_my_bill():
     nav = at.session_state["_nav"]
     paths = [p for _, p in nav]
     assert "compare" in paths
-    assert paths.index("compare") == paths.index("my-bill") + 1
+    titles = [n for n, _ in nav]
+    assert paths.index("compare") == titles.index(i18n.STRINGS["nav.my_bill"]["en"]) + 1
     assert nav[paths.index("compare")][0] == i18n.STRINGS["nav.compare"]["en"]
