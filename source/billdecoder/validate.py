@@ -31,6 +31,10 @@ def _close(a: float, b: float) -> bool:
     return abs(a - b) <= TOLERANCE + 1e-9
 
 
+def _rounds_to(a: float, b: float) -> bool:
+    return abs(a - b) <= 0.5 + 1e-9
+
+
 def check_readings(b: ExtendedBill) -> CheckResult:
     f = ["previous_reading", "current_reading", "units_consumed"]
     prev, cur, units = (_v(b, x) for x in f)
@@ -38,9 +42,9 @@ def check_readings(b: ExtendedBill) -> CheckResult:
         return _skip("readings_match_units", "a reading or the units is null", f)
     diff = cur - prev
     mult = _v(b, "meter_multiplier") if b.meter_multiplier else None
-    if diff == units:
+    if _rounds_to(diff, units):  # printed units are usually rounded to whole units
         return CheckResult("readings_match_units", True, f"{cur} - {prev} = {units}", f)
-    if mult not in (None, 0) and diff * mult == units:
+    if mult not in (None, 0) and _rounds_to(diff * mult, units):
         return CheckResult("readings_match_units", True, f"({cur} - {prev}) x {mult} = {units}", f)
     return CheckResult("readings_match_units", False,
                        f"{cur} - {prev} = {diff} but units printed {units}", f)

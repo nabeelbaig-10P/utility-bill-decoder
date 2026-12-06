@@ -150,3 +150,10 @@ def test_fields_failed():
     rs = [CheckResult("a", False, "", ["x", "y"]), CheckResult("b", True, "", ["z"]),
           CheckResult("c", None, "", ["w"])]
     assert fields_failed(rs) == {"x", "y"}
+
+
+def test_readings_tolerate_rounding_of_printed_units():
+    from billdecoder.materialize import materialize
+    b = materialize(bill_from_golden(golden_paths()[0]))[0]
+    b.previous_reading.value, b.current_reading.value, b.units_consumed.value = 1156.14, 1213.9, 58
+    assert [c for c in run_checks(b) if c.name == "readings_match_units"][0].passed is True
