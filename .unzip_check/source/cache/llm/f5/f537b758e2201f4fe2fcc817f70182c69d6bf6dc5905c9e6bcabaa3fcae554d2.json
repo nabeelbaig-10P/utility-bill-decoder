@@ -1,0 +1,13 @@
+{
+ "action": "answer",
+ "answer_text": "Your bill doesn't show how much power your air conditioner uses, so I can't work out the extra cost of running it 8 hours a day. The bill does show that you used 151 units this month, and the rate for units in the 'Upto 200 Units' slab was 13.01 per unit before taxes and adjustments. Your whole bill of 3430.24 works out to about 22.72 per unit on average. If you know how many extra units the AC adds in a month, multiply them by these rates for a rough idea, but going past 200 units may be charged at a rate this bill doesn't show.",
+ "estimate": false,
+ "expression": "",
+ "numbers_used": [
+  "units_consumed 151",
+  "Variable Upto 200 Units rate 13.0100",
+  "current_bill 3430.24",
+  "cost_per_unit 22.7168"
+ ],
+ "on_topic": true
+}

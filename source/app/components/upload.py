@@ -9,7 +9,7 @@ from app import i18n_bill  # noqa: F401  (registers the copy)
 from app.i18n import rtl, t
 
 ACCEPTED = ["png", "jpg", "jpeg", "webp", "heic"]
-SAMPLE_DIR = Path(__file__).resolve().parents[3] / "train" / "bills"
+SAMPLE_DIR = Path(__file__).resolve().parents[2] / "samples"  # sample bills shipped inside source/
 SAMPLE_PREFIXES = ("KESC", "LESCO", "IESCO")  # one sample per provider
 
 

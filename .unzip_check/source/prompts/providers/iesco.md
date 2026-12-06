@@ -1,0 +1,5 @@
+# If the bill is IESCO
+- Same PITC layout as LESCO (Consumer Detail, Meter Info, Bill Charges Breakdown, Bill History) with a navy theme; often a low-resolution screenshot. Names, ids and addresses are blank or grey.
+- Consumer Detail includes CATEGORY, SAN LOAD, CURR MDI, TARIFF CATEGORY and TARIFF (e.g. A-1A(01)). Right column: BILL MONTH, READING DATE, ISSUE DATE, DUE DATE, PAYABLE WITHIN DUE DATE, LP SURCHARGE, PAYABLE AFTER DUE DATE with "Till" and "After" dates (use the highest amount).
+- "Bill Charges Breakdown" prints subtotals: Total Electricity Charges, Subsidies, Net Electricity Charges (with a percent), Taxes (with a percent), Current Bill, Grand Total, plus Arrears, Installment, Adjustments, W.E Credit, Lock Open Credit and Total FPA. A printed Subsidies amount is a subsidy charge line (negative). Other rows are subtotals, not line items. Return the printed percentages in printed_percentages.
+- Bill History: 12 months in two blocks, month labels like "Sep25", with STATUS, UNITS, BILL and PAYMENT columns (payment printed in bold). Read digits carefully; the image is low resolution.

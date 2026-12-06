@@ -1,0 +1,10 @@
+{
+ "confidence": 0.8,
+ "direction": "",
+ "include_current": "unknown",
+ "intent": "fpa_charge",
+ "label": "",
+ "months": -1,
+ "threshold": -1,
+ "units": -1
+}

@@ -1,0 +1,7 @@
+# If the bill is LESCO
+- Usually a phone photo of a paper bill: tilt, glare and shadows are common. English and Urdu mixed. Grey boxes hide identifiers.
+- Header blocks: Consumer Detail with SAN LOAD, MDI, TARIFF (e.g. A-1b(03)) and TARIFF CATEGORY (Domestic / Commercial). The right column has BILL MONTH, READING DATE, ISSUE DATE, DUE DATE, PAYABLE WITHIN DUE DATE, LP SURCHARGE and PAYABLE AFTER DUE DATE (usually two amounts, "Upto" and "After" a date; use the highest).
+- Meter Info: MF, PREVIOUS READING, PRESENT READING, UNITS. Net-metering bills have several rows and print "NET METERING CONNECTION".
+- "Bill Charges Breakdown" often prints only subtotals: Total Electricity Charges, Subsidies, Net Electricity Charges, Taxes, Current Bill, Grand Total, plus Arrears, Installment, Adjustments. When only these are printed, charges = [] and taxes = [], total_charges = Total Electricity Charges, total_taxes = Taxes, current_bill = Current Bill, payable_within_due_date = Grand Total / payable within due date. Blank rows stay "".
+- A `CR` suffix means credit (negative). Values can look like "54770CR". Arrears can be negative.
+- The Bill History has 12 months in two side-by-side blocks (MONTH, STATUS, UNITS, BILL, PAYMENT). Read the left block first (older months) then the right block. Photos may overprint the first row with the header. Payment cells are often blank. Units can be negative on net-metering bills.

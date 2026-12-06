@@ -1,0 +1,10 @@
+{
+ "confidence": 0.9,
+ "direction": "",
+ "include_current": "unknown",
+ "intent": "tax_total_and_share",
+ "label": "",
+ "months": -1,
+ "threshold": -1,
+ "units": -1
+}

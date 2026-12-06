@@ -42,8 +42,12 @@ cd source
 streamlit run app/streamlit_app.py
 ```
 Pages: **My Bill** (upload or tap a sample, see "Pay Rs X by DATE", details, history chart, ask questions),
-**Compare Bills** (two bills side by side), **Create Result Files** (for judges), **Help**. English and Urdu (right-to-left) UI. The app starts without keys; the sample bills are served from the
-committed cache.
+**Compare Bills** (two bills side by side), **Create Result Files** (for judges), **Help**. English and Urdu (right-to-left) UI. The app starts without keys; the three sample bills (`source/samples/`, copies of
+training bills) are served from the committed cache.
+
+**Data layout:** the batch, eval and "Create Result Files" defaults expect the challenge data next to `source/`:
+`../train/bills`, `../test/bills` and `../test/csv` (as released by the challenge). The app, the unit tests and the
+sample flow do not need them.
 
 ## Generate the CSV files
 ```bash

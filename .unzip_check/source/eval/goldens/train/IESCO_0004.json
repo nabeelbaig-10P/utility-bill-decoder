@@ -1,0 +1,120 @@
+{
+ "bill_id": "IESCO_0004",
+ "_verified": false,
+ "_notes": [
+  "UNSURE: 'Total FPA 267' is printed in the right column, not as a charge line; not included. Alternative: a fpa charge 267.",
+  "total_charges = 'Total Electricity Charges 6102'; net 2770 not used.",
+  "Low-resolution screenshot; history digits may be misread (Jun26 payment 3600, Jul26 bill 566).",
+  "payable_after highest of 3674 (till 12-Oct-26) and 3812 (after).",
+  "UNSURE: Subsidies 3332 treated as a subsidy charge (-3332, guide 5.4). Alternative: charges=[] if the row counts as a subtotal."
+ ],
+ "level1": {
+  "provider": "IESCO",
+  "tariff": "A-1A(01)",
+  "sanctioned_load_kw": 3,
+  "bill_month": "2026-09",
+  "reading_date": "2026-09-25",
+  "issue_date": "2026-09-26",
+  "due_date": "2026-10-08",
+  "previous_reading": 9301,
+  "current_reading": 9459,
+  "units_consumed": 158,
+  "charges": [
+   {
+    "type": "subsidy",
+    "amount": -3332
+   }
+  ],
+  "total_charges": 6102,
+  "taxes": [],
+  "total_taxes": 498,
+  "current_bill": 3267,
+  "arrears": 0,
+  "payable_within_due_date": 3535,
+  "payable_after_due_date": 3812
+ },
+ "history": [
+  {
+   "month": "2025-09",
+   "units": 20,
+   "bill_amount": 215,
+   "payment": 215
+  },
+  {
+   "month": "2025-10",
+   "units": 163,
+   "bill_amount": 1930,
+   "payment": 1930
+  },
+  {
+   "month": "2025-11",
+   "units": 148,
+   "bill_amount": 1971,
+   "payment": 1971
+  },
+  {
+   "month": "2025-12",
+   "units": 102,
+   "bill_amount": 1357,
+   "payment": 1357
+  },
+  {
+   "month": "2026-01",
+   "units": 105,
+   "bill_amount": 1415,
+   "payment": 1415
+  },
+  {
+   "month": "2026-02",
+   "units": 116,
+   "bill_amount": 2016,
+   "payment": 2016
+  },
+  {
+   "month": "2026-03",
+   "units": 104,
+   "bill_amount": 2665,
+   "payment": 2665
+  },
+  {
+   "month": "2026-04",
+   "units": 133,
+   "bill_amount": 3130,
+   "payment": 3130
+  },
+  {
+   "month": "2026-05",
+   "units": 176,
+   "bill_amount": 3634,
+   "payment": 3634
+  },
+  {
+   "month": "2026-06",
+   "units": 197,
+   "bill_amount": 894,
+   "payment": 3600
+  },
+  {
+   "month": "2026-07",
+   "units": 110,
+   "bill_amount": 566,
+   "payment": 0
+  },
+  {
+   "month": "2026-08",
+   "units": 47,
+   "bill_amount": 3198,
+   "payment": 3198
+  }
+ ],
+ "printed_percentages": [
+  {
+   "label": "net electricity charges",
+   "percent": 84.76
+  },
+  {
+   "label": "taxes",
+   "percent": 15.24
+  }
+ ]
+}

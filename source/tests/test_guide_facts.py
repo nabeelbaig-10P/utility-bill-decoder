@@ -8,7 +8,7 @@ import pytest
 from billdecoder import level1, pipeline
 from billdecoder.config import load_settings
 
-BILL = Path(__file__).resolve().parents[2] / "train" / "bills" / "KESC_0008.png"
+BILL = Path(__file__).resolve().parents[1] / "samples" / "KESC_0008.png"
 
 
 @pytest.fixture(scope="module")

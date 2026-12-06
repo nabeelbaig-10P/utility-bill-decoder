@@ -1,0 +1,157 @@
+{
+ "arrears": "0",
+ "bill_month": "SEP 26",
+ "charges": [
+  {
+   "amount_raw": "3332",
+   "label_as_printed": "Subsidies",
+   "section_as_printed": "BILL CHARGES BREAKDOWN (RS.)",
+   "type": "subsidy"
+  }
+ ],
+ "current_bill": "3267",
+ "current_reading": "9459",
+ "due_date": "08 OCT 26",
+ "fpa_month_raw": "",
+ "history": [
+  {
+   "bill_amount_raw": "215",
+   "month_raw": "Sep25",
+   "payment_raw": "215",
+   "units_raw": "20"
+  },
+  {
+   "bill_amount_raw": "1930",
+   "month_raw": "Oct25",
+   "payment_raw": "1930",
+   "units_raw": "163"
+  },
+  {
+   "bill_amount_raw": "1971",
+   "month_raw": "Nov25",
+   "payment_raw": "1971",
+   "units_raw": "148"
+  },
+  {
+   "bill_amount_raw": "1357",
+   "month_raw": "Dec25",
+   "payment_raw": "1357",
+   "units_raw": "102"
+  },
+  {
+   "bill_amount_raw": "1415",
+   "month_raw": "Jan26",
+   "payment_raw": "1415",
+   "units_raw": "105"
+  },
+  {
+   "bill_amount_raw": "2016",
+   "month_raw": "Feb26",
+   "payment_raw": "2016",
+   "units_raw": "116"
+  },
+  {
+   "bill_amount_raw": "2665",
+   "month_raw": "Mar26",
+   "payment_raw": "2665",
+   "units_raw": "104"
+  },
+  {
+   "bill_amount_raw": "3130",
+   "month_raw": "Apr26",
+   "payment_raw": "3130",
+   "units_raw": "133"
+  },
+  {
+   "bill_amount_raw": "3634",
+   "month_raw": "May26",
+   "payment_raw": "3634",
+   "units_raw": "176"
+  },
+  {
+   "bill_amount_raw": "894",
+   "month_raw": "Jun26",
+   "payment_raw": "3600",
+   "units_raw": "197"
+  },
+  {
+   "bill_amount_raw": "566",
+   "month_raw": "Jul26",
+   "payment_raw": "0",
+   "units_raw": "110"
+  },
+  {
+   "bill_amount_raw": "3198",
+   "month_raw": "Aug26",
+   "payment_raw": "3198",
+   "units_raw": "47"
+  }
+ ],
+ "image_quality": "good",
+ "is_electricity_bill": true,
+ "issue_date": "26 SEP 26",
+ "late_payment_lines": [
+  {
+   "amount_raw": "139",
+   "date_raw": "Till 12-OCT-26",
+   "label": "L.P SURCHARGE"
+  },
+  {
+   "amount_raw": "3,674",
+   "date_raw": "Till 12-OCT-26",
+   "label": "PAYABLE AFTER DUE DATE"
+  },
+  {
+   "amount_raw": "277",
+   "date_raw": "After 12-OCT-26",
+   "label": "L.P SURCHARGE"
+  },
+  {
+   "amount_raw": "3,812",
+   "date_raw": "After 12-OCT-26",
+   "label": "PAYABLE AFTER DUE DATE"
+  }
+ ],
+ "meter_multiplier_raw": "1",
+ "net_metering_evidence": [],
+ "notes_for_reader": "IESCO protected category domestic bill. Bill breakdown lists subtotal rows and subsidies with no itemized taxes.",
+ "other_printed_amounts": [
+  {
+   "amount_raw": "2770",
+   "label": "Net Electricity Charges"
+  },
+  {
+   "amount_raw": "267",
+   "label": "Total FPA"
+  },
+  {
+   "amount_raw": "3535",
+   "label": "Grand Total"
+  }
+ ],
+ "payable_after_due_date": "3,812",
+ "payable_within_due_date": "3535",
+ "previous_reading": "9301",
+ "printed_percentages": [
+  {
+   "label": "Net Electricity Charges",
+   "percent_raw": "84.76 %"
+  },
+  {
+   "label": "Taxes",
+   "percent_raw": "15.24 %"
+  }
+ ],
+ "provider": "IESCO",
+ "provider_evidence": "IESCO logo and ISLAMABAD ELECTRIC SUPPLY COMPANY heading",
+ "rate_lines": [],
+ "reading_date": "25 SEP 26",
+ "sanctioned_load_kw": "3",
+ "tariff": "A-1A(01)",
+ "taxes": [],
+ "total_charges": "6102",
+ "total_fpa_raw": "267",
+ "total_taxes": "498",
+ "units_consumed": "158",
+ "unreadable_fields": []
+}
