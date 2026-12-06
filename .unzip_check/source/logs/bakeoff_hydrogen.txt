@@ -1,3 +1,0 @@
-Accuracy 98.9% over 5 bills, 90 fields; 0 uncertain; 1 mismatches; 0 read errors; 128s
-UNVERIFIED goldens: IESCO_0004, KESC_0004, KESC_0008, LESCO_0005, LESCO_0006
-Report: /home/nabeel/workspace/ai/utility-bill-decoder/source/eval/reports/20261206-192232_train.md
