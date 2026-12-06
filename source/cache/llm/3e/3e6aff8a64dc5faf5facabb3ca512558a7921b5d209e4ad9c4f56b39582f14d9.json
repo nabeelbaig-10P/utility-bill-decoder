@@ -1,0 +1,137 @@
+{
+ "arrears": "-75496",
+ "bill_month": "JUL 2026",
+ "charges": [],
+ "current_bill": "20726",
+ "current_reading": "12578",
+ "due_date": "30 JUL 26",
+ "fpa_month_raw": "",
+ "history": [
+  {
+   "bill_amount_raw": "-35,552",
+   "month_raw": "JUL 25",
+   "payment_raw": "",
+   "units_raw": "781"
+  },
+  {
+   "bill_amount_raw": "-21,364",
+   "month_raw": "AUG 25",
+   "payment_raw": "",
+   "units_raw": "225"
+  },
+  {
+   "bill_amount_raw": "-22,475",
+   "month_raw": "SEP 25",
+   "payment_raw": "",
+   "units_raw": "-142"
+  },
+  {
+   "bill_amount_raw": "-21,274",
+   "month_raw": "OCT 25",
+   "payment_raw": "",
+   "units_raw": "-176"
+  },
+  {
+   "bill_amount_raw": "-20,094",
+   "month_raw": "NOV 25",
+   "payment_raw": "",
+   "units_raw": "-440"
+  },
+  {
+   "bill_amount_raw": "-29,501",
+   "month_raw": "DEC 25",
+   "payment_raw": "",
+   "units_raw": "-162"
+  },
+  {
+   "bill_amount_raw": "-8,052",
+   "month_raw": "JAN 26",
+   "payment_raw": "",
+   "units_raw": "359"
+  },
+  {
+   "bill_amount_raw": "-6,686",
+   "month_raw": "FEB 26",
+   "payment_raw": "",
+   "units_raw": "-809"
+  },
+  {
+   "bill_amount_raw": "-38,209",
+   "month_raw": "MAR 26",
+   "payment_raw": "",
+   "units_raw": "-818"
+  },
+  {
+   "bill_amount_raw": "-34,226",
+   "month_raw": "APR 26",
+   "payment_raw": "",
+   "units_raw": "-402"
+  },
+  {
+   "bill_amount_raw": "-30,243",
+   "month_raw": "MAY 26",
+   "payment_raw": "",
+   "units_raw": "-1955"
+  },
+  {
+   "bill_amount_raw": "-75,496",
+   "month_raw": "JUN 26",
+   "payment_raw": "",
+   "units_raw": "-152"
+  }
+ ],
+ "image_quality": "good",
+ "is_electricity_bill": true,
+ "issue_date": "20 JUL 26",
+ "late_payment_lines": [
+  {
+   "amount_raw": "0",
+   "date_raw": "Upto 03/08/26",
+   "label": "L.P SURCHARGE"
+  },
+  {
+   "amount_raw": "0",
+   "date_raw": "After 03/08/26",
+   "label": "L.P SURCHARGE"
+  },
+  {
+   "amount_raw": "NOT TO BE PAID",
+   "date_raw": "Upto 03/08/26 / After 03/08/26",
+   "label": "PAYABLE AFTER DUE DATE"
+  }
+ ],
+ "meter_multiplier_raw": "1",
+ "net_metering_evidence": [
+  "\"NET METERING CONNECTION\"",
+  "Multiple meter registers (11561-12578, 3260-3562, 21822-22859, 5-5)",
+  "Negative units in bill history (SEP 25: -142 to JUN 26: -152)",
+  "Credit balance 54770CR and negative arrears -75496"
+ ],
+ "notes_for_reader": "Four meter rows are printed in Meter Info: row 2 has previous 3260, present 3562, units 302; row 3 has previous 21822, present 22859, units 1,037; row 4 has previous 5, present 5, blank units (all MF 1). The first row of Bill History slightly overlaps the column headers.",
+ "other_printed_amounts": [
+  {
+   "amount_raw": "17,367.77",
+   "label": "Net Electricity Charges"
+  },
+  {
+   "amount_raw": "54770CR",
+   "label": "Grand Total"
+  }
+ ],
+ "payable_after_due_date": "",
+ "payable_within_due_date": "54770CR",
+ "previous_reading": "11561",
+ "printed_percentages": [],
+ "provider": "LESCO",
+ "provider_evidence": "LESCO logo and heading LAHORE ELECTRIC SUPPLY COMPANY",
+ "rate_lines": [],
+ "reading_date": "17 JUL 26",
+ "sanctioned_load_kw": "10",
+ "tariff": "A-1b(03)T",
+ "taxes": [],
+ "total_charges": "17,367.77",
+ "total_fpa_raw": "",
+ "total_taxes": "3,358.23",
+ "units_consumed": "1,017",
+ "unreadable_fields": []
+}

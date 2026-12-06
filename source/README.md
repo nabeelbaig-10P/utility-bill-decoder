@@ -9,7 +9,8 @@ a phone-friendly Streamlit app. The same code generates `output/level1.csv` and 
 ## Runtime
 
 - Python **3.12**
-- Dependencies pinned in `requirements.txt` (runtime) and `requirements-dev.txt` (tests, ruff, playwright is optional and only used by `tests/ui_screenshots.py`).
+- Dependencies pinned in `requirements.txt` (runtime) and `requirements-dev.txt` (pytest, ruff). Playwright is optional and only needed for `tests/ui_screenshots.py`
+  (`pip install playwright && playwright install chromium`, then `python tests/ui_screenshots.py`).
 
 ## Setup
 
