@@ -153,7 +153,7 @@ def test_app_starts_without_keys(monkeypatch):
     at = _app().run()
     assert not at.exception
     assert at.session_state["lang"] == "en"
-    assert "Understand" in " ".join(m.value for m in at.markdown) or at.title or at.header
+    assert "My Bill" in " ".join(m.value for m in at.markdown)
 
 
 def test_language_switch_to_urdu():
@@ -162,6 +162,7 @@ def test_language_switch_to_urdu():
     at.run()
     assert not at.exception
     assert at.session_state["lang"] == "ur"
+    assert i18n.STRINGS["nav.my_bill"]["ur"] in " ".join(m.value for m in at.markdown)
 
 
 def test_theme_files_exist_and_config():
