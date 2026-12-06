@@ -254,5 +254,5 @@ def t(key: str, **fmt: object) -> str:
 def rtl(html_or_text: str) -> str:
     """Wrap in an RTL div when the current language is Urdu."""
     if get_lang() == "ur":
-        return f'<div dir="rtl">{html_or_text}</div>'
+        return f'<div dir="rtl">\n\n{html_or_text}\n\n</div>'
     return html_or_text

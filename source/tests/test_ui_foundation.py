@@ -72,7 +72,9 @@ def test_t_formats_and_unknown_key(monkeypatch):
 def test_rtl(monkeypatch):
     import streamlit as st
     monkeypatch.setattr(st, "session_state", {"lang": "ur"})
-    assert i18n.rtl("abc") == '<div dir="rtl">abc</div>'
+    # blank lines inside the wrapper let Streamlit's markdown render **bold** and headings in Urdu
+    assert i18n.rtl("abc") == '<div dir="rtl">\n\nabc\n\n</div>'
+    assert i18n.rtl("**abc**") == '<div dir="rtl">\n\n**abc**\n\n</div>'
     monkeypatch.setattr(st, "session_state", {"lang": "en"})
     assert i18n.rtl("abc") == "abc"
 

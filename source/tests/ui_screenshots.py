@@ -56,6 +56,14 @@ def main() -> int:
                 print(name, "result horizontal overflow px:",
                       page.evaluate("document.documentElement.scrollWidth - window.innerWidth"))
                 page.close()
+            page = browser.new_page(viewport={"width": 390, "height": 1500})
+            page.goto(f"http://localhost:{PORT}")
+            page.wait_for_selector("text=Understand your electricity bill", timeout=30000)
+            page.get_by_text("اردو", exact=True).first.click()
+            page.wait_for_selector("text=اپنا بجلی کا بل", timeout=30000)
+            page.wait_for_timeout(1500)
+            page.screenshot(path=str(OUT / "phone_urdu_1_upload.png"))
+            print("urdu overflow px:", page.evaluate("document.documentElement.scrollWidth - window.innerWidth"))
             browser.close()
     finally:
         proc.terminate()

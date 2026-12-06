@@ -34,6 +34,7 @@ pre, code { white-space: pre-wrap; word-break: break-word; }
   text-align: right;
 }
 [dir=rtl] { line-height: 2.1; }
+[dir=rtl] h1, [dir=rtl] h2, [dir=rtl] h3 { line-height: 2.2; }
 
 @media (max-width: 480px) {
   .block-container { padding-left: 16px; padding-right: 16px; }
