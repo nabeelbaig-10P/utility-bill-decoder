@@ -11,6 +11,7 @@ from billdecoder.schema import (
     Answer,
     BillResult,
     ExtendedBill,
+    ExtractionWire,
     HistoryRow,
     Level1,
     LineItem,
@@ -138,30 +139,86 @@ def _walk(node, path="$"):
             yield from _walk(v, f"{path}[{i}]")
 
 
+def _walk_nodes(node):
+    if isinstance(node, dict):
+        yield node
+        for v in node.values():
+            yield from _walk_nodes(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _walk_nodes(v)
+
+
 @pytest.mark.parametrize("fn", [extraction_json_schema, level1_json_schema])
 def test_json_schema_is_provider_safe(fn):
     s = fn()
-    json.dumps(s)
     assert "$ref" not in json.dumps(s) and "$defs" not in s
     assert s["type"] == "object"
     n_objects = 0
-    for path, node in _walk(s):
+    for node in _walk_nodes(s):
         if node.get("type") == "object" and "properties" in node:
             n_objects += 1
-            assert node.get("additionalProperties") is False, path
-            assert sorted(node["required"]) == sorted(node["properties"]), path
+            assert node.get("additionalProperties") is False
+            assert sorted(node["required"]) == sorted(node["properties"])
+        for k in BANNED - {"title", "const"}:
+            assert k not in node
     assert n_objects >= 2
 
 
-def test_extraction_schema_properties_and_nullable_fields():
+def test_extraction_schema_is_union_free():
     s = extraction_json_schema()
+    for node in _walk_nodes(s):
+        for k in ("anyOf", "oneOf", "allOf", "not"):
+            assert k not in node
+        assert not isinstance(node.get("type"), list)
     props = s["properties"]
-    for k in SCALARS + ["charges", "taxes", "history", "net_metering_evidence", "total_fpa",
-                        "provider", "image_quality"]:
-        assert k in props
-    assert {"type": "null"} in props["provider"]["anyOf"]
-    assert {"type": "null"} in props["total_fpa"]["anyOf"]
-    assert props["image_quality"]["enum"] == ["good", "fair", "poor"]
+    assert "provider" in props and "net_metering_evidence" in props
+    assert "unknown" in props["provider"]["enum"]
+    assert props["tariff"] == {"type": "string"}
+    assert props["is_electricity_bill"] == {"type": "boolean"}
+    assert "value" not in json.dumps(s).replace("values", "")
+
+
+def _wire_blank() -> dict:
+    d = {k: "" for k in SCALARS}
+    d.update(is_electricity_bill=True, provider="unknown", provider_evidence="",
+             charges=[], taxes=[], history=[], printed_percentages=[], meter_multiplier_raw="",
+             rate_lines=[], late_payment_lines=[], other_printed_amounts=[],
+             net_metering_evidence=[], total_fpa_raw="", fpa_month_raw="",
+             unreadable_fields=[], image_quality="good", notes_for_reader="")
+    for k in SCALARS:
+        d[k] = ""
+    return d
+
+
+def test_wire_to_extended_blank_is_none():
+    b = ExtractionWire.model_validate(_wire_blank()).to_extended()
+    assert isinstance(b, ExtendedBill)
+    assert b.provider is None and b.provider_evidence is None
+    assert b.tariff == Printed(raw=None, value=None)
+    assert b.total_fpa is None and b.meter_multiplier is None and b.fpa_month_raw is None
+
+
+def test_wire_to_extended_roundtrip():
+    d = _wire_blank()
+    d.update(provider="KE", tariff="A-1", arrears="38,209CR", total_fpa_raw="12.5",
+             fpa_month_raw="MAR 2026", net_metering_evidence=["Solar export"],
+             charges=[{"label_as_printed": "Cost", "section_as_printed": "Charges",
+                       "type": "energy", "amount_raw": "1,000"}],
+             history=[{"month_raw": "JAN 26", "units_raw": "100", "bill_amount_raw": "",
+                       "payment_raw": "5"}],
+             printed_percentages=[{"label": "Energy", "percent_raw": "83.39%"}],
+             late_payment_lines=[{"label": "LPS", "amount_raw": "99", "date_raw": ""}])
+    b = ExtractionWire.model_validate(d).to_extended()
+    assert b.provider == "KE"
+    assert b.arrears.raw == "38,209CR" and b.arrears.value is None
+    assert b.total_fpa == Printed(raw="12.5")
+    assert b.charges[0].amount.raw == "1,000" and b.charges[0].type == "energy"
+    assert b.history[0].units.raw == "100" and b.history[0].bill_amount is None
+    assert b.history[0].month_raw == "JAN 26"
+    assert b.printed_percentages[0].percent == 83.39
+    assert b.late_payment_lines[0].date_raw is None
+    assert b.net_metering_evidence == ["Solar export"]
 
 
 def test_level1_schema_key_order():
