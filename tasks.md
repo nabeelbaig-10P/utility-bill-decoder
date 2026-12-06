@@ -84,7 +84,7 @@ Never cut P0.
 
 ## Phase 1: Foundation
 
-### [ ] T1.1 `config.py` and `errors.py` (P0)
+### [x] T1.1 `config.py` and `errors.py` (P0)
 - `config.py`: one frozen settings object loaded from env and `.env` (python-dotenv). It must not import
   Streamlit. On Streamlit Cloud, `app/streamlit_app.py` copies `st.secrets` into `os.environ` before the
   pipeline loads. Include repo-root-relative default paths, model specs
