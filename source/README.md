@@ -42,7 +42,7 @@ cd source
 streamlit run app/streamlit_app.py
 ```
 Pages: **My Bill** (upload or tap a sample, see "Pay Rs X by DATE", details, history chart, ask questions),
-**Create Result Files** (for judges), **Help**. The app starts without keys; the sample bills are served from the
+**Compare Bills** (two bills side by side), **Create Result Files** (for judges), **Help**. English and Urdu (right-to-left) UI. The app starts without keys; the sample bills are served from the
 committed cache.
 
 ## Generate the CSV files

@@ -287,14 +287,14 @@ These come from the guide's KESC_0008 examples. They're fixed truths, so put the
 - Save `eval/reports/<timestamp>_<split>.md` and `.json`, and print a short summary.
 - **Done when:** the eval runs on all train bills and writes a report.
 
-### [ ] T3.4 Stability check `eval/stability.py` (P1)
+### [x] T3.4 Stability check `eval/stability.py` (P1)
 - Runs the pipeline N times **with the cache off** (N = 2 by default) and reports the share of Level 1 fields
   that are identical across runs, overall and per field.
 - Target: at least 98% identical after consensus. If it's lower, find the unstable fields and fix them with
   better prompt rules, tiles or consensus, not with special cases.
 - **Done when:** a stability report is saved and the result is in `docs/decisions.md`.
 
-### [ ] T3.5 Model bake-off (P1)
+### [x] T3.5 Model bake-off (P1)
 - Candidates (only those the user's keys can reach): `google:gemini-3.1-pro-preview`,
   `google:gemini-4-argon` (its rollout is limited, so try it), `google:gemini-3.8-flash`,
   `anthropic:claude-opus-5-5`, `anthropic:claude-sonnet-5-5`.
@@ -303,7 +303,7 @@ These come from the guide's KESC_0008 examples. They're fixed truths, so put the
 - Save `docs/model_selection.md` (table + choice) and update `.env.example` defaults.
 - **Done when:** the chosen A, B and router models are set as defaults, with the evidence written down.
 
-### [ ] T3.6 Improve loop (P0, repeat while time allows, until 18:00)
+### [x] T3.6 Improve loop (P0, repeat while time allows, until 18:00)
 - Use the mismatch list to fix one class of error per iteration: a prompt rule, provider hint,
   normalization rule, tile layout or consensus rule. Bump `PROMPT_VERSION` when prompts change. Re-run the
   eval. Log each iteration in `docs/decisions.md`.
@@ -371,7 +371,7 @@ steps recorded for the "how we worked this out" text:
 - **Done when:** tests show all 12 template questions route to their intended handler, and 20 paraphrases
   (write them) route correctly through the cached router.
 
-### [ ] T4.5 Fallback answerer `qa/fallback.py` (P1)
+### [x] T4.5 Fallback answerer `qa/fallback.py` (P1)
 - For `other` intents in the app: the LLM gets the ExtendedBill JSON, the Facts, the image and the answer
   rules from guide 6.1 (`prompts/fallback_answer.md`). It has one tool, `calculate(expression)`, which
   evaluates arithmetic safely with Python `ast`, plus `+ - * / ( ) round abs min max sum`, nothing else.
@@ -566,7 +566,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 - A "For the person installing this app" section: how to add keys, the run commands, a link to the README.
 - **Done when:** the page renders in both languages.
 
-### [ ] T6.13 Mobile and accessibility pass (P0)
+### [x] T6.13 Mobile and accessibility pass (P0)
 - If Playwright is available (`pip install playwright && playwright install chromium`, dev only),
   write `tests/ui_screenshots.py`. It starts the app in fake mode, opens the sample bill flow, and saves screenshots
   at 390×844 and 1280×800 for each page into `/tmp/ui/`. View them yourself and fix overflow, tiny text,
@@ -588,7 +588,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 
 ## Phase 7: Stretch (P2, only after every P0 and P1 is done)
 
-### [ ] T7.1 Compare two bills (P2)
+### [x] T7.1 Compare two bills (P2)
 - Pick two bills (upload or samples). Show side-by-side cards on desktop and stacked on phones: amount to pay,
   units, taxes, cost per unit (estimate), and the difference with ↑/↓ and words ("Rs 412 more than…").
   A one-sentence template summary.
@@ -608,7 +608,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 
 ## Phase 8: Docs, packaging and demo (M3, M4)
 
-### [ ] T8.1 README.md (P0)
+### [x] T8.1 README.md (P0)
 Sections: what it does (3 lines + screenshot) · runtime (Python 3.12) · setup commands for Windows and
 macOS/Linux · `.env` setup · start the app · generate the CSVs · validate the CSVs · run the tests and the
 eval · **AI usage** (see T8.3) · architecture (a short diagram and the determinism explanation from
@@ -618,7 +618,7 @@ estimates use only this bill's average rate) · demo video link.
 - **Done when:** someone following only the README on a clean venv can run the app and the batch (test it
   yourself in a fresh venv in `/tmp`).
 
-### [ ] T8.2 `.env.example` (P0)
+### [x] T8.2 `.env.example` (P0)
 List every variable the code reads, with real non-secret defaults and placeholder keys:
 ```
 GOOGLE_API_KEY=your-google-api-key-here
@@ -637,7 +637,7 @@ LOG_LEVEL=INFO
 Update the model defaults to the T3.5 winners. Add a test that fails if the code reads an env var that's
 missing from `.env.example`.
 
-### [ ] T8.3 AI usage and trajectory (P0)
+### [x] T8.3 AI usage and trajectory (P0)
 - README "AI usage" lists the **models and APIs in the solution** (exact model IDs from config), **services**
   (Google Gemini API, Anthropic API; OCR: none, unless T7.2 was kept), and **AI coding tools** (Claude Code
   with its model, plus Claude chat used for planning these task files). Write "none" for any unused category.
@@ -649,7 +649,7 @@ missing from `.env.example`.
   confirms the path.
 - **Done when:** all three trajectory and prompt items exist in `source/docs/ai/` or are linked from it.
 
-### [ ] T8.4 Final run (P0)
+### [x] T8.4 Final run (P0)
 - `pytest -q` → `python -m eval.run_eval --split train` → batch on the test bills (cache on) →
   `check_submission`. Fix anything red. Commit. Tell the user: "M3 reached. Submit version 2."
 
@@ -659,7 +659,7 @@ missing from `.env.example`.
   confirm there's no `.env` and the CSVs are there. For GitHub: confirm the repo is public and the last commit is
   before 23:59 PKT.
 
-### [ ] T8.6 Demo script (P1)
+### [x] T8.6 Demo script (P1)
 - Write `demo/script.md`: a 2:45 shot list. Start the app (0:00–0:15) → upload a test bill and show the image
   (0:15–0:35) → reading progress → hero, tiles, charges with tooltips, ⚠ badge (0:35–1:20) → tap 2 pills and
   type 1 question, open "How we worked this out" (1:20–2:00) → switch to Urdu, show the phone-width view

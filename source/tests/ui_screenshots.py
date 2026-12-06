@@ -56,6 +56,13 @@ def main() -> int:
                 print(name, "result horizontal overflow px:",
                       page.evaluate("document.documentElement.scrollWidth - window.innerWidth"))
                 page.close()
+            for route in ("compare", "create_results", "help"):
+                page = browser.new_page(viewport={"width": 390, "height": 1800})
+                page.goto(f"http://localhost:{PORT}/{route}")
+                page.wait_for_timeout(4000)
+                page.screenshot(path=str(OUT / f"phone_page_{route}.png"))
+                print(route, "overflow px:", page.evaluate("document.documentElement.scrollWidth - window.innerWidth"))
+                page.close()
             page = browser.new_page(viewport={"width": 390, "height": 1500})
             page.goto(f"http://localhost:{PORT}")
             page.wait_for_selector("text=Understand your electricity bill", timeout=30000)

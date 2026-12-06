@@ -588,7 +588,7 @@ every input. The UI only calls `billdecoder.pipeline`.
 
 ## Phase 7: Stretch (P2, only after every P0 and P1 is done)
 
-### [ ] T7.1 Compare two bills (P2)
+### [x] T7.1 Compare two bills (P2)
 - Pick two bills (upload or samples). Show side-by-side cards on desktop and stacked on phones: amount to pay,
   units, taxes, cost per unit (estimate), and the difference with ↑/↓ and words ("Rs 412 more than…").
   A one-sentence template summary.
@@ -649,7 +649,7 @@ missing from `.env.example`.
   confirms the path.
 - **Done when:** all three trajectory and prompt items exist in `source/docs/ai/` or are linked from it.
 
-### [ ] T8.4 Final run (P0)
+### [x] T8.4 Final run (P0)
 - `pytest -q` → `python -m eval.run_eval --split train` → batch on the test bills (cache on) →
   `check_submission`. Fix anything red. Commit. Tell the user: "M3 reached. Submit version 2."
 
